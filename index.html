@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>曼陀羅 64 個小習慣行動計畫</title>
+  <style>
+    :root {
+      --bg-color: #f7f6f2;
+      --grid-border: #333333;
+      --block-border: #111111;
+      --center-goal-bg: #fff3e6;
+      --center-goal-text: #c85a17;
+      --sub-pillar-bg: #fdf8f2;
+      --sub-pillar-text: #d96b27;
+      --cell-bg: #ffffff;
+      --cell-hover: #f9f9f9;
+      --done-bg: #e6f4ea;
+      --done-text: #1e7e34;
+      --text-main: #222222;
+      --text-muted: #777777;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 20px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* 控制列 */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      background: #f0f0f0;
+    }
+
+    .btn.active-mode {
+      background: #222;
+      color: #fff;
+      border-color: #222;
+    }
+
+    .btn-danger {
+      color: #b02a37;
+      border-color: #e0b4b8;
+    }
+
+    .btn-danger:hover {
+      background: #fdf2f2;
+    }
+
+    .status-bar {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .progress-pill {
+      background: #e9ecef;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: #1e7e34;
+    }
+
+    /* 外層包裹器：支援小螢幕橫向滑動並保持 9x9 完整比例 */
+    .board-wrapper {
+      width: 100%;
+      max-width: 860px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    /* 3x3 大區塊組成的 9x9 曼陀羅網格 */
+    .mandala-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      border: 2.5px solid var(--block-border);
+      background-color: var(--block-border);
+      gap: 2px;
+      min-width: 680px;
+      aspect-ratio: 1 / 1;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      background-color: #cccccc;
+      gap: 1px;
+    }
+
+    .cell {
+      background-color: var(--cell-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      word-break: break-word;
+      cursor: text;
+      position: relative;
+      transition: background-color 0.15s ease;
+      user-select: text;
+    }
+
+    .cell:hover {
+      background-color: var(--cell-hover);
+    }
+
+    .cell:focus {
+      outline: 2px solid #d96b27;
+      outline-offset: -2px;
+      background-color: #fffdf9;
+      z-index: 2;
+    }
+
+    /* 空白格的灰色提示浮水印 */
+    .cell:empty::before {
+      content: attr(data-placeholder);
+      color: #bbb;
+      font-size: 0.78rem;
+      pointer-events: none;
+    }
+
+    /* 核心大目標（正中央） */
+    .cell.core-goal {
+      background-color: var(--center-goal-bg);
+      color: var(--center-goal-text);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* 八大領域標題（中央九宮格周圍 8 格 + 各外圍九宮格正中央） */
+    .cell.pillar-title {
+      background-color: var(--sub-pillar-bg);
+      color: var(--sub-pillar-text);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* 打卡完成狀態 */
+    .check-mode .cell.habit-cell {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cell.habit-cell.is-done {
+      background-color: var(--done-bg);
+      color: var(--done-text);
+      font-weight: 600;
+    }
+
+    .cell.habit-cell.is-done::after {
+      content: "✓";
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      font-size: 0.7rem;
+      color: var(--done-text);
+      font-weight: bold;
+    }
+
+    .hint-footer {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 680px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>一個目標，八個領域，64 個小習慣</h1>
+    <p>把年度願望拆解成每天做得到的微行動（所有修改自動儲存於本機瀏覽器）</p>
+  </header>
+
+  <div class="toolbar">
+    <button id="btnEditMode" class="btn active-mode" onclick="setMode('edit')">✏️ 編輯文字模式</button>
+    <button id="btnCheckMode" class="btn" onclick="setMode('check')">✅ 習慣打卡模式</button>
+    <button class="btn" onclick="exportJSON()">⬇️ 匯出備份 (JSON)</button>
+    <button class="btn" onclick="document.getElementById('importFile').click()">⬆️ 匯入備份</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+    <button class="btn btn-danger" onclick="clearAllHabits()">🧹 清空全部文字</button>
+    <button class="btn" onclick="resetToDefault()">↺ 還原預設範本</button>
+  </div>
+
+  <div class="status-bar">
+    <span>目前模式：<strong id="modeLabel">編輯文字（點擊任意格子即可輸入）</strong></span>
+    <span class="progress-pill" id="progressText">已完成：0 / 64</span>
+  </div>
+
+  <div class="board-wrapper">
+    <div class="mandala-board" id="mandalaBoard"></div>
+  </div>
+
+  <div class="hint-footer">
+    💡 <strong>使用小提示：</strong>在「編輯文字模式」中修改中央九宮格的 8 個領域名稱時，外圍對應區塊的標題會<strong>自動同步更新</strong>；切換至「習慣打卡模式」後，點擊格子即可標記達成。
+  </div>
+
+  <script>
+    const STORAGE_KEY = "mandala_64_habits_v1";
+
+    // 預設資料結構：8個外圍區塊 (0~7，對應中央九宮格的周圍8格) + 1個核心大目標
+    const defaultData = {
+      coreGoal: "成為更好的自己\n2027",
+      pillars: [
+        {
+          title: "作息",
+          habits: [
+            "固定起床時間", "睡前遠離手機螢幕", "房間保持清爽", "早起喝溫開水",
+            "每週運動3次", "每天拉筋伸展", "晚上11點半前躺平", "中午小睡15分鐘"
+          ]
+        },
+        {
+          title: "運動",
+          habits: [
+            "超慢跑30分鐘", "飯後散步15分鐘", "多走樓梯不搭電梯", "每天達標一萬步",
+            "深蹲與抬膝訓練", "睡前核心放鬆", "週末戶外健走", "保持挺胸縮腹"
+          ]
+        },
+        {
+          title: "飲食",
+          habits: [
+            "每餐先吃蔬菜", "足量優質蛋白質", "晚餐不碰精緻澱粉", "每天喝足2000cc水",
+            "自己動手煮原型食物", "細嚼慢嚥七分飽", "下午改喝無糖茶", "減少加工食品"
+          ]
+        },
+        {
+          title: "專注",
+          habits: [
+            "睡前列明日待辦", "一次只專心做一件事", "整理書桌保持整潔", "番茄鐘專注1小時",
+            "早晨先處理最難的事", "設定手機勿擾時段", "減少無意義滑短影音", "每週檢視計畫進度"
+          ]
+        },
+        {
+          title: "心態",
+          habits: [
+            "每天寫三件感恩小事", "睡前深呼吸放鬆", "練習溫和而堅定說不", "累了就允許自己休息",
+            "接納計畫偶爾有變數", "不與他人盲目比較", "每天給自己一個肯定", "保持好奇與幽默感"
+          ]
+        },
+        {
+          title: "閱讀與創作",
+          habits: [
+            "每天閱讀15頁好書", "寫下讀書心得與行動", "每天練習外語15分鐘", "持續打磨小工具作品",
+            "隨手記錄靈感點子", "每週完成一個小迭代", "練習歌唱與發聲", "定期整理數位筆記"
+          ]
+        },
+        {
+          title: "關係",
+          habits: [
+            "每天與伴侶專心聊天", "聚餐時放下手機", "主動關心家人近況", "練習先傾聽再回應",
+            "定期與朋友見面敘舊", "用心準備家常餐桌", "及時表達感謝與愛意", "保持溫暖開放的交流"
+          ]
+        },
+        {
+          title: "財務",
+          habits: [
+            "每天花2分鐘記帳", "先儲蓄再消費", "每月檢視預算執行", "建立6個月緊急預備金",
+            "購物前冷靜思考24小時", "定期整理冰箱與庫存", "學習穩健理財知識", "減少衝動型訂閱"
+          ]
+        }
+      ],
+      doneMap: {} // 格式: "pIndex-hIndex": true
+    };
+
+    // 九宮格位置對應表：外圍8格在 3x3 區塊中的索引 (0~8，4為正中央)
+    const outerPositions = [0, 1, 2, 3, 5, 6, 7, 8];
+
+    let currentMode = "edit";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.error("讀取儲存資料失敗", e);
+      }
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function renderBoard() {
+      const board = document.getElementById("mandalaBoard");
+      board.innerHTML = "";
+      board.className = "mandala-board" + (currentMode === "check" ? " check-mode" : "");
+
+      // 建立 9 個大區塊 (blockIdx 0~8，4 為中央大區塊)
+      for (let blockIdx = 0; blockIdx < 9; blockIdx++) {
+        const subGrid = document.createElement("div");
+        subGrid.className = "sub-grid";
+
+        if (blockIdx === 4) {
+          // 中央九宮格：正中央是 coreGoal，周圍 8 格是 8 大領域標題
+          for (let cellIdx = 0; cellIdx < 9; cellIdx++) {
+            const cell = document.createElement("div");
+            cell.className = "cell";
+
+            if (cellIdx === 4) {
+              cell.classList.add("core-goal");
+              cell.textContent = state.coreGoal;
+              cell.setAttribute("data-placeholder", "輸入核心大目標");
+              cell.contentEditable = currentMode === "edit";
+              cell.addEventListener("input", (e) => {
+                state.coreGoal = e.target.innerText;
+                saveState();
+              });
+            } else {
+              const pIdx = outerPositions.indexOf(cellIdx);
+              cell.classList.add("pillar-title");
+              cell.textContent = state.pillars[pIdx].title;
+              cell.setAttribute("data-placeholder", `領域 ${pIdx + 1}`);
+              cell.setAttribute("data-center-pillar", pIdx);
+              cell.contentEditable = currentMode === "edit";
+              cell.addEventListener("input", (e) => {
+                const val = e.target.innerText;
+                state.pillars[pIdx].title = val;
+                // 同步更新外圍對應九宮格的中心標題
+                const mirrorCell = document.querySelector(`[data-outer-pillar="${pIdx}"]`);
+                if (mirrorCell && mirrorCell.innerText !== val) {
+                  mirrorCell.innerText = val;
+                }
+                saveState();
+              });
+            }
+            subGrid.appendChild(cell);
+          }
+        } else {
+          // 外圍 8 個九宮格：正中央是領域標題，周圍 8 格是該領域的 8 個小習慣
+          const pIdx = outerPositions.indexOf(blockIdx);
+          for (let cellIdx = 0; cellIdx < 9; cellIdx++) {
+            const cell = document.createElement("div");
+            cell.className = "cell";
+
+            if (cellIdx === 4) {
+              cell.classList.add("pillar-title");
+              cell.textContent = state.pillars[pIdx].title;
+              cell.setAttribute("data-placeholder", `領域 ${pIdx + 1}`);
+              cell.setAttribute("data-outer-pillar", pIdx);
+              cell.contentEditable = currentMode === "edit";
+              cell.addEventListener("input", (e) => {
+                const val = e.target.innerText;
+                state.pillars[pIdx].title = val;
+                // 同步更新中央九宮格的對應標題
+                const mirrorCell = document.querySelector(`[data-center-pillar="${pIdx}"]`);
+                if (mirrorCell && mirrorCell.innerText !== val) {
+                  mirrorCell.innerText = val;
+                }
+                saveState();
+              });
+            } else {
+              const hIdx = outerPositions.indexOf(cellIdx);
+              const habitKey = `${pIdx}-${hIdx}`;
+              cell.classList.add("habit-cell");
+              if (state.doneMap[habitKey]) {
+                cell.classList.add("is-done");
+              }
+              cell.textContent = state.pillars[pIdx].habits[hIdx];
+              cell.setAttribute("data-placeholder", "輸入小習慣");
+              cell.contentEditable = currentMode === "edit";
+
+              cell.addEventListener("input", (e) => {
+                state.pillars[pIdx].habits[hIdx] = e.target.innerText;
+                saveState();
+              });
+
+              cell.addEventListener("click", () => {
+                if (currentMode === "check") {
+                  state.doneMap[habitKey] = !state.doneMap[habitKey];
+                  cell.classList.toggle("is-done", state.doneMap[habitKey]);
+                  saveState();
+                }
+              });
+            }
+            subGrid.appendChild(cell);
+          }
+        }
+        board.appendChild(subGrid);
+      }
+      updateProgress();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("btnEditMode").classList.toggle("active-mode", mode === "edit");
+      document.getElementById("btnCheckMode").classList.toggle("active-mode", mode === "check");
+      document.getElementById("modeLabel").textContent =
+        mode === "edit"
+          ? "編輯文字（點擊任意格子即可輸入）"
+          : "習慣打卡（點擊小習慣格子標記完成 ✓）";
+      renderBoard();
+    }
+
+    function updateProgress() {
+      let count = 0;
+      for (let p = 0; p < 8; p++) {
+        for (let h = 0; h < 8; h++) {
+          if (state.doneMap[`${p}-${h}`]) count++;
+        }
+      }
+      document.getElementById("progressText").textContent = `已完成：${count} / 64`;
+    }
+
+    function clearAllHabits() {
+      if (!confirm("確定要清空所有格子的文字與打卡紀錄，從空白模板重新填寫嗎？")) return;
+      state.coreGoal = "";
+      state.pillars = Array.from({ length: 8 }, () => ({
+        title: "",
+        habits: Array(8).fill("")
+      }));
+      state.doneMap = {};
+      saveState();
+      renderBoard();
+    }
+
+    function resetToDefault() {
+      if (!confirm("確定要還原成預設範例內容嗎？目前修改將會被覆蓋。")) return;
+      state = JSON.parse(JSON.stringify(defaultData));
+      saveState();
+      renderBoard();
+    }
+
+    function exportJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+      const a = document.createElement("a");
+      a.href = dataStr;
+      a.download = `mandala-64-habits-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && imported.pillars && imported.pillars.length === 8) {
+            state = imported;
+            state.doneMap = state.doneMap || {};
+            saveState();
+            renderBoard();
+            alert("匯入成功！");
+          } else {
+            alert("檔案格式不正確。");
+          }
+        } catch (err) {
+          alert("讀取 JSON 檔案失敗。");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    renderBoard();
+  </script>
+</body>
+</html>

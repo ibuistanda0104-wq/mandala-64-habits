@@ -59,17 +59,34 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .verse-content {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .verse-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-right: 6px;
     }
 
     .verse-banner button {
       background: transparent;
       border: 1px solid var(--line);
       border-radius: 6px;
-      padding: 4px 10px;
+      padding: 5px 10px;
       font-size: 0.78rem;
       cursor: pointer;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .verse-banner button:hover {
@@ -163,7 +180,7 @@
       border: 2.5px solid var(--border-dark);
       background: var(--border-dark);
       gap: 2px;
-      min-width: 700px;
+      min-width: 720px;
       aspect-ratio: 1 / 1;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
     }
@@ -184,8 +201,8 @@
       justify-content: center;
       text-align: center;
       padding: 6px;
-      font-size: 0.83rem;
-      line-height: 1.3;
+      font-size: 0.82rem;
+      line-height: 1.28;
       word-break: break-word;
       cursor: text;
       position: relative;
@@ -204,7 +221,7 @@
     .cell:empty::before {
       content: attr(data-placeholder);
       color: #b5b1a6;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       pointer-events: none;
     }
 
@@ -222,7 +239,8 @@
       font-size: 0.86rem;
     }
 
-    .check-mode .cell.habit-cell {
+    .check-mode .cell.habit-cell,
+    .atomic-mode .cell.habit-cell {
       cursor: pointer;
       user-select: none;
     }
@@ -236,10 +254,19 @@
     .cell.habit-cell.is-done::after {
       content: "✓";
       position: absolute;
-      top: 3px;
+      top: 2px;
       right: 5px;
       font-size: 0.72rem;
       font-weight: bold;
+    }
+
+    .cell .done-date-tag {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #25683b;
+      margin-top: 2px;
+      opacity: 0.9;
     }
 
     .cell.has-atomic .atomic-dot {
@@ -377,7 +404,6 @@
       color: #a39f94;
     }
 
-    /* 回顧四鏡子提示 */
     .mirror-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -438,11 +464,9 @@
       <h1>曼陀羅 64 習慣・管家與微行動版</h1>
     </header>
 
-    <!-- 聖經經文與屬靈提醒列 -->
+    <!-- 每日自動輪換聖經經文列 -->
     <div class="verse-banner">
-      <div id="verseText">
-        📖 <strong>箴言 16:9</strong>：「人心籌算自己的道路；惟耶和華指引他的腳步。」—— 計畫交託主，每天順著恩典踏出小步，不靠血氣硬撐。
-      </div>
+      <div class="verse-content" id="verseText"></div>
       <button type="button" onclick="nextVerse()">換一句經文提醒</button>
     </div>
 
@@ -455,8 +479,8 @@
     <div class="board-section active" id="boardSection">
       <div class="toolbar">
         <button id="btnEditMode" class="btn active-mode" onclick="setMode('edit')">✏️ 編輯文字</button>
-        <button id="btnCheckMode" class="btn" onclick="setMode('check')">✅ 習慣打卡</button>
-        <button id="btnAtomicMode" class="btn" onclick="setMode('atomic')">⚛️ 原子習慣設定</button>
+        <button id="btnCheckMode" class="btn" onclick="setMode('check')">✅ 習慣達成打勾</button>
+        <button id="btnAtomicMode" class="btn" onclick="setMode('atomic')">⚛️ 原子習慣與養成條件</button>
         <button id="btnUndo" class="btn" onclick="undoLastAction()" disabled>↩️ 復原上一個內容</button>
         <button class="btn" onclick="exportJSON()">⬇️ 匯出備份</button>
         <button class="btn" onclick="document.getElementById('importFile').click()">⬆️ 匯入備份</button>
@@ -470,21 +494,21 @@
           <span class="badge" id="saveStatus">💾 已自動儲存至本機</span>
           <span style="margin-left:8px;" id="modeHint">點選格子可直接修改文字</span>
         </div>
-        <span class="badge done" id="progressBadge">已完成：0 / 64</span>
+        <span class="badge done" id="progressBadge">已養成達成：0 / 64</span>
       </div>
 
       <div class="board-wrapper">
         <div class="mandala-board" id="mandalaBoard"></div>
       </div>
 
-      <!-- 原子習慣實作卡片編輯區 -->
+      <!-- 原子習慣與養成條件設定面板 -->
       <div class="panel" id="atomicPanel">
         <h2>
-          <span id="atomicTitle">原子習慣實作設定</span>
+          <span id="atomicTitle">原子習慣與養成條件設定</span>
           <button class="btn" onclick="closeAtomicPanel()">✕ 收合</button>
         </h2>
         <p style="font-size:0.84rem; color:var(--muted);">
-          套用《原子習慣》四法則：設計清楚的「提示」與「環境」，把行動縮小到 2 分鐘內能開始，並給自己正向回饋。
+          平時先用《原子習慣》四法則每日觀察微行動；當達到你設定的「養成條件」時，切換至「✅ 習慣達成打勾」標記正式達成並記錄日期。
         </p>
         <div class="form-grid">
           <div class="field">
@@ -501,11 +525,19 @@
           </div>
           <div class="field">
             <label>4. 獎賞與環境調整（如何讓它更容易做？）</label>
-            <input type="text" id="atomicReward" placeholder="例如：把手機放遠一點、完成後打勾感恩" />
+            <input type="text" id="atomicReward" placeholder="例如：把手機放遠一點、完成後感恩" />
+          </div>
+          <div class="field">
+            <label>5. 養成條件／里程碑期程（做到什麼程度才打勾？）</label>
+            <input type="text" id="atomicMilestone" placeholder="例如：連續觀察 21 天都做到，或穩定維持 1 個月" />
+          </div>
+          <div class="field">
+            <label>6. 正式達成日期（打勾時自動填入，亦可手動調整）</label>
+            <input type="text" id="atomicAchievedDate" placeholder="尚未正式達成（打勾後自動記錄日期）" />
           </div>
         </div>
         <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
-          <button class="btn active-mode" onclick="saveAtomicDetails()">儲存這個習慣的實作設定</button>
+          <button class="btn active-mode" onclick="saveAtomicDetails()">💾 儲存習慣設定與養成條件</button>
         </div>
       </div>
 
@@ -513,13 +545,13 @@
       <div class="card">
         <h3>
           <span>🧼 每日潔淨與誠實操練</span>
-          <span style="font-size:0.82rem; color:var(--muted); font-weight:500;">勾選與筆記皆自動儲存，也支援「復原上一個內容」</span>
+          <span style="font-size:0.82rem; color:var(--muted); font-weight:500;">每天睡前或安靜時省察，勾選與筆記皆自動儲存</span>
         </h3>
         <div class="practice-list" id="dailyPracticeList"></div>
       </div>
 
       <div class="note-box">
-        💡 防遺失提醒：所有格子、原子習慣設定、每日操練與回顧紀錄都會自動存於目前瀏覽器的 <code>localStorage</code>；若更換裝置或定期做年度/月度留存，建議使用「匯出備份」下載 JSON 檔保存。
+        💡 防遺失提醒：所有格子、養成條件、達成日期、每日操練與回顧紀錄都會自動存於目前瀏覽器的 <code>localStorage</code>；建議定期按「⬇️ 匯出備份」下載 JSON 檔留存。
       </div>
     </div>
 
@@ -556,7 +588,7 @@
         <div class="form-grid">
           <div class="field">
             <label>🙏 回顧過去：神的恩典與最穩定的習慣</label>
-            <textarea id="reviewPast" placeholder="哪些小習慣做到了？神在生活、健康、人際或創作上帶給我什麼恩典？"></textarea>
+            <textarea id="reviewPast" placeholder="哪些小習慣已經慢慢站穩？神在生活、健康、人際或創作上帶給我什麼恩典？"></textarea>
           </div>
           <div class="field">
             <label>🌱 卡關與調整：哪裡需要降低阻力或靠主放手？</label>
@@ -580,16 +612,72 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mandala_64_steward_v2";
+    const STORAGE_KEY = "mandala_64_steward_v3";
     const MAX_UNDO = 20;
 
+    // 每日自動輪換經文庫（依當天日期自動挑選，亦可手動切換）
     const verses = [
-      "📖 <strong>箴言 16:9</strong>：「人心籌算自己的道路；惟耶和華指引他的腳步。」—— 計畫交託主，每天順著恩典踏出小步。",
-      "📖 <strong>哥林多前書 4:2</strong>：「所求於管家的，是要他有忠心。」—— 忠心照料神交託的時間、身體、家庭與恩賜，不在乎完美無瑕。",
-      "📖 <strong>腓立比書 4:6-7</strong>：「應當一無掛慮，只要凡事藉著禱告、祈求，帶著感謝，將你們所要的告訴神。神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念。」",
-      "📖 <strong>加拉太書 5:22-23</strong>：「聖靈所結的果子，就是仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制。」—— 習慣是為了活出更自由、節制與有愛的生活。"
+      {
+        ref: "箴言 16:9",
+        text: "「人心籌算自己的道路；惟耶和華指引他的腳步。」",
+        note: "計畫交託主，每天順著恩典踏出小步，不靠血氣硬撐。"
+      },
+      {
+        ref: "哥林多前書 4:2",
+        text: "「所求於管家的，是要他有忠心。」",
+        note: "忠心照料神交託的時間、身體、家庭與恩賜，不在乎完美無瑕。"
+      },
+      {
+        ref: "詩篇 139:23-24",
+        text: "「神啊，求你鑒察我，知道我的心思，試煉我，知道我的意念，看在我裡面有什麼惡行沒有，引導我走永生的道路。」",
+        note: "每天誠實省察不是為了內疚，而是讓神的話語洗淨心靈。"
+      },
+      {
+        ref: "以弗所書 4:25-26",
+        text: "「所以你們要棄絕謊言，各人與鄰舍說實話，因為我們是互相為肢體。生氣卻不要犯罪；不可含怒到日落。」",
+        note: "練習言行一致、不戴面具，也不讓苦毒和怒氣留過夜。"
+      },
+      {
+        ref: "箴言 4:23",
+        text: "「你要保守你心，勝過保守一切，因為一生的果效是由心發出。」",
+        note: "有意識地設下界線，遠離會挑起私心與混亂的環境和資訊。"
+      },
+      {
+        ref: "歌羅西書 3:13",
+        text: "「倘若這人與那人有嫌隙，總要彼此包容，彼此饒恕；主怎樣饒恕了你們，你們也要怎樣饒恕人。」",
+        note: "主動放下身段道歉或為對方禱告饒恕，讓關係得著釋放。"
+      },
+      {
+        ref: "加拉太書 6:9",
+        text: "「我們行善，不可喪志；若不灰心，到了時候就要收成。」",
+        note: "好習慣需要時間扎根，每天忠心觀察並微調，時候到了必看見果效。"
+      },
+      {
+        ref: "腓立比書 4:6-7",
+        text: "「應當一無掛慮，只要凡事藉著禱告、祈求，帶著感謝，將你們所要的告訴神。神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念。」",
+        note: "把明天的擔憂交託給神，安然享受今日的安息。"
+      }
     ];
-    let verseIndex = 0;
+
+    function getTodayVerseIndex() {
+      const now = new Date();
+      const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      return dayNumber % verses.length;
+    }
+
+    let verseIndex = getTodayVerseIndex();
+
+    function renderVerseBanner(isDailyAuto = true) {
+      const v = verses[verseIndex];
+      const tag = isDailyAuto ? "今日經文" : "經文提醒";
+      document.getElementById("verseText").innerHTML =
+        `<span class="verse-tag">${tag}</span>📖 <strong>${v.ref}</strong>：${v.text}—— ${v.note}`;
+    }
+
+    function nextVerse() {
+      verseIndex = (verseIndex + 1) % verses.length;
+      renderVerseBanner(false);
+    }
 
     const dailyPracticesTemplate = [
       {
@@ -682,31 +770,39 @@
           ]
         }
       ],
-      doneMap: {},
+      doneMap: {}, // "p-h": "2026/12/15" 或 true
       atomicMap: {
         "2-0": {
           cue: "每晚準備就寢、關燈躺下前",
           craving: "心裡坦然平安，不讓累積的念頭帶著睡",
           response: "花 2 分鐘回顧今天最有起伏的時刻，誠實向神說出來",
-          reward: "在每日操練卡打勾，提醒自己不靠內疚而是靠恩典潔淨"
+          reward: "在每日操練卡打勾，提醒自己不靠內疚而是靠恩典潔淨",
+          milestone: "連續觀察 21 天睡前都能誠實省察",
+          achievedDate: ""
         },
         "2-1": {
           cue: "與人對話、回覆訊息或答應事情之前",
           craving: "活出真實、不戴面具、不勉強討好也不說閒話",
           response: "先停頓 3 秒問自己：這句話真實、有造就且不虛偽嗎？",
-          reward: "感受到內外一致的踏實感"
+          reward: "感受到內外一致的踏實感",
+          milestone: "連續 3 週在日常對話與承諾中守住誠實一致",
+          achievedDate: ""
         },
         "2-2": {
           cue: "察覺話語傷人、氣氛緊繃或心裡起怨恨時",
           craving: "關係恢復平安，心裡沒有苦毒重擔",
           response: "先在心裡向神禱告求饒恕與謙卑，再踏出溫和溝通的一步",
-          reward: "關係鬆綁後的釋放與平安"
+          reward: "關係鬆綁後的釋放與平安",
+          milestone: "持續 1 個月不讓怒氣與苦毒留過夜",
+          achievedDate: ""
         },
         "2-3": {
           cue: "拿起手機滑社群、看影片或準備參與聚會/討論時",
           craving: "守住心靈清潔與專注，不被混亂資訊牽著走",
           response: "遇到會挑起私心、八卦或負面情緒的內容，立刻關掉或離開",
-          reward: "守住界線後清爽的心境"
+          reward: "守住界線後清爽的心境",
+          milestone: "連續 21 天清楚執行資訊與環境界線",
+          achievedDate: ""
         }
       },
       dailyPractice: {
@@ -722,9 +818,17 @@
     let currentMode = "edit";
     let selectedAtomicKey = null;
 
+    function formatTodayDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}/${m}/${d}`;
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("mandala_64_steward_v2");
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
@@ -761,6 +865,10 @@
       renderBoard();
       renderDailyPractice();
       renderReviews();
+      if (selectedAtomicKey) {
+        const [pIdx, hIdx] = selectedAtomicKey.split("-").map(Number);
+        openAtomicPanel(pIdx, hIdx);
+      }
       flashStatus("↩️ 已復原上一個內容");
     }
 
@@ -779,11 +887,6 @@
       document.getElementById("saveStatus").textContent = msg;
     }
 
-    function nextVerse() {
-      verseIndex = (verseIndex + 1) % verses.length;
-      document.getElementById("verseText").innerHTML = verses[verseIndex];
-    }
-
     function switchTab(tab) {
       document.getElementById("tabBoard").classList.toggle("active", tab === "board");
       document.getElementById("tabReview").classList.toggle("active", tab === "review");
@@ -800,8 +903,8 @@
 
       const hintMap = {
         edit: "點選格子可直接修改文字（領域名稱會自動雙向同步）",
-        check: "點選小習慣格子即可標記達成 ✓",
-        atomic: "點選任一小習慣格子，設定《原子習慣》提示、渴望、2分鐘微行動與獎賞"
+        check: "當觀察到習慣已穩定養成時，點選格子打勾 ✓ 並自動記錄達成日期",
+        atomic: "點選任一小習慣格子，設定《原子習慣》四法則、養成條件與達成日期"
       };
       document.getElementById("modeHint").textContent = hintMap[mode];
       if (mode !== "atomic") closeAtomicPanel();
@@ -831,7 +934,9 @@
     function renderBoard() {
       const board = document.getElementById("mandalaBoard");
       board.innerHTML = "";
-      board.className = "mandala-board" + (currentMode === "check" ? " check-mode" : "");
+      board.className = "mandala-board"
+        + (currentMode === "check" ? " check-mode" : "")
+        + (currentMode === "atomic" ? " atomic-mode" : "");
 
       for (let blockIdx = 0; blockIdx < 9; blockIdx++) {
         const subGrid = document.createElement("div");
@@ -887,16 +992,34 @@
             } else {
               const hIdx = outerPositions.indexOf(cellIdx);
               const key = `${pIdx}-${hIdx}`;
+              const doneValue = state.doneMap[key];
+              const atomicInfo = state.atomicMap[key];
+
               cell.classList.add("habit-cell");
-              if (state.doneMap[key]) cell.classList.add("is-done");
-              if (hasAtomicData(state.atomicMap[key])) {
+              if (doneValue) cell.classList.add("is-done");
+              if (hasAtomicData(atomicInfo)) {
                 cell.classList.add("has-atomic");
                 const dot = document.createElement("span");
                 dot.className = "atomic-dot";
-                dot.title = "已設定原子習慣實作";
+                dot.title = atomicInfo.milestone
+                  ? `養成條件：${atomicInfo.milestone}`
+                  : "已設定原子習慣與養成條件";
                 cell.appendChild(dot);
               }
+
               cell.appendChild(document.createTextNode(state.pillars[pIdx].habits[hIdx]));
+
+              // 若已達成且有紀錄日期，顯示達成日期小標籤
+              const achievedDate = typeof doneValue === "string"
+                ? doneValue
+                : (atomicInfo && atomicInfo.achievedDate);
+              if (doneValue && achievedDate && currentMode !== "edit") {
+                const dateSpan = document.createElement("span");
+                dateSpan.className = "done-date-tag";
+                dateSpan.textContent = `${achievedDate} 達成`;
+                cell.appendChild(dateSpan);
+              }
+
               cell.setAttribute("data-placeholder", "小習慣");
               cell.contentEditable = currentMode === "edit";
 
@@ -904,13 +1027,28 @@
                 const clone = e.target.cloneNode(true);
                 const cloneDot = clone.querySelector(".atomic-dot");
                 if (cloneDot) cloneDot.remove();
+                const cloneDate = clone.querySelector(".done-date-tag");
+                if (cloneDate) cloneDate.remove();
                 state.pillars[pIdx].habits[hIdx] = clone.innerText;
               });
 
               cell.addEventListener("click", () => {
                 if (currentMode === "check") {
                   pushUndoSnapshot();
-                  state.doneMap[key] = !state.doneMap[key];
+                  const currentlyDone = Boolean(state.doneMap[key]);
+                  if (!currentlyDone) {
+                    const today = formatTodayDate();
+                    state.doneMap[key] = today;
+                    if (!state.atomicMap[key]) state.atomicMap[key] = {};
+                    if (!state.atomicMap[key].achievedDate) {
+                      state.atomicMap[key].achievedDate = today;
+                    }
+                  } else {
+                    delete state.doneMap[key];
+                    if (state.atomicMap[key]) {
+                      state.atomicMap[key].achievedDate = "";
+                    }
+                  }
                   saveState(false);
                   renderBoard();
                 } else if (currentMode === "atomic") {
@@ -1001,7 +1139,9 @@
 
     function hasAtomicData(item) {
       if (!item) return false;
-      return Boolean(item.cue || item.craving || item.response || item.reward);
+      return Boolean(
+        item.cue || item.craving || item.response || item.reward || item.milestone || item.achievedDate
+      );
     }
 
     function openAtomicPanel(pIdx, hIdx) {
@@ -1009,12 +1149,17 @@
       const habitName = state.pillars[pIdx].habits[hIdx] || "未命名習慣";
       const pillarName = state.pillars[pIdx].title || `領域 ${pIdx + 1}`;
       const item = state.atomicMap[selectedAtomicKey] || {};
+      const doneVal = state.doneMap[selectedAtomicKey];
 
-      document.getElementById("atomicTitle").textContent = `原子習慣設定：【${pillarName}】${habitName}`;
+      document.getElementById("atomicTitle").textContent = `習慣設定與養成條件：【${pillarName}】${habitName}`;
       document.getElementById("atomicCue").value = item.cue || "";
       document.getElementById("atomicCraving").value = item.craving || "";
       document.getElementById("atomicResponse").value = item.response || "";
       document.getElementById("atomicReward").value = item.reward || "";
+      document.getElementById("atomicMilestone").value = item.milestone || "";
+      document.getElementById("atomicAchievedDate").value =
+        item.achievedDate || (typeof doneVal === "string" ? doneVal : "");
+
       document.getElementById("atomicPanel").classList.add("show");
       document.getElementById("atomicPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -1027,15 +1172,25 @@
     function saveAtomicDetails() {
       if (!selectedAtomicKey) return;
       pushUndoSnapshot();
+      const achievedDate = document.getElementById("atomicAchievedDate").value.trim();
+
       state.atomicMap[selectedAtomicKey] = {
         cue: document.getElementById("atomicCue").value.trim(),
         craving: document.getElementById("atomicCraving").value.trim(),
         response: document.getElementById("atomicResponse").value.trim(),
-        reward: document.getElementById("atomicReward").value.trim()
+        reward: document.getElementById("atomicReward").value.trim(),
+        milestone: document.getElementById("atomicMilestone").value.trim(),
+        achievedDate
       };
+
+      // 若手動填寫達成日期，同步標記為已達成；若清空日期，維持原狀態或同步
+      if (achievedDate) {
+        state.doneMap[selectedAtomicKey] = achievedDate;
+      }
+
       saveState(false);
       renderBoard();
-      flashStatus("⚛️ 已儲存原子習慣實作設定");
+      flashStatus("⚛️ 已儲存習慣設定與養成條件");
     }
 
     function updateProgress() {
@@ -1045,7 +1200,7 @@
           if (state.doneMap[`${p}-${h}`]) doneCount++;
         }
       }
-      document.getElementById("progressBadge").textContent = `已完成：${doneCount} / 64`;
+      document.getElementById("progressBadge").textContent = `已養成達成：${doneCount} / 64`;
     }
 
     function clearAllHabits() {
@@ -1074,7 +1229,7 @@
     }
 
     function saveReviewEntry() {
-      const period = document.getElementById("reviewPeriod").value.trim() || new Date().toLocaleDateString("zh-TW");
+      const period = document.getElementById("reviewPeriod").value.trim() || formatTodayDate();
       const past = document.getElementById("reviewPast").value.trim();
       const friction = document.getElementById("reviewFriction").value.trim();
       const future = document.getElementById("reviewFuture").value.trim();
@@ -1175,6 +1330,7 @@
       event.target.value = "";
     }
 
+    renderVerseBanner(true);
     renderBoard();
     renderDailyPractice();
     renderReviews();

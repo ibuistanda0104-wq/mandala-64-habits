@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>曼陀羅 64 習慣 × 原子習慣 × 回顧展望</title>
+  <title>曼陀羅 64 習慣 × 每日潔淨操練 × 回顧展望</title>
   <style>
     :root {
       --bg: #f6f5f0;
@@ -26,7 +26,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 18px 12px 60px;
+      padding: 18px 12px 64px;
       line-height: 1.5;
     }
 
@@ -77,7 +77,6 @@
       color: var(--ink);
     }
 
-    /* 主分頁 */
     .tabs {
       display: flex;
       gap: 8px;
@@ -102,7 +101,6 @@
       border-color: var(--border-dark);
     }
 
-    /* 工具列 */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -152,7 +150,6 @@
       color: var(--done-ink);
     }
 
-    /* 九宮格看板 */
     .board-wrapper {
       width: 100%;
       overflow-x: auto;
@@ -255,24 +252,25 @@
       background: var(--accent);
     }
 
-    /* 抽屜 / 原子習慣設定面板 */
-    .panel {
+    .panel, .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 16px;
       margin-top: 14px;
-      display: none;
     }
 
+    .panel { display: none; }
     .panel.show { display: block; }
 
-    .panel h2 {
-      font-size: 1.05rem;
-      margin-bottom: 10px;
+    .panel h2, .card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .form-grid {
@@ -290,7 +288,7 @@
       color: #444;
     }
 
-    .field input, .field textarea, .field select {
+    .field input, .field textarea {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--line);
@@ -298,28 +296,111 @@
       font-size: 0.88rem;
       font-family: inherit;
       background: #fcfbf8;
+      color: var(--ink);
+    }
+
+    .field input::placeholder, .field textarea::placeholder {
+      color: #9e9a8f;
     }
 
     .field textarea { min-height: 76px; resize: vertical; }
 
-    /* 回顧與展望專區 */
-    .review-section { display: none; }
-    .review-section.active { display: block; }
-    .board-section { display: none; }
-    .board-section.active { display: block; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 14px;
+    /* 每日潔淨與誠實操練卡片 */
+    .practice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
     }
 
-    .card h3 {
-      font-size: 1rem;
+    .practice-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fcfbf8;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .practice-item.checked {
+      background: var(--done-bg);
+      border-color: #b7dfc4;
+    }
+
+    .practice-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .practice-header input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: var(--done-ink);
+      flex-shrink: 0;
+    }
+
+    .practice-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .practice-desc {
+      font-size: 0.84rem;
+      color: #444;
+      margin-left: 28px;
       margin-bottom: 8px;
     }
+
+    .practice-desc p {
+      margin-bottom: 3px;
+    }
+
+    .practice-note-wrap {
+      margin-left: 28px;
+    }
+
+    .practice-note-wrap input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: #ffffff;
+      font-family: inherit;
+    }
+
+    .practice-note-wrap input::placeholder {
+      color: #a39f94;
+    }
+
+    /* 回顧四鏡子提示 */
+    .mirror-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .mirror-box {
+      background: #fcfbf8;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+    }
+
+    .mirror-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .board-section, .review-section { display: none; }
+    .board-section.active, .review-section.active { display: block; }
 
     .history-list {
       display: flex;
@@ -341,6 +422,7 @@
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .note-box {
@@ -353,7 +435,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>曼陀羅 64 個小習慣・管家與微行動版</h1>
+      <h1>曼陀羅 64 習慣・管家與微行動版</h1>
     </header>
 
     <!-- 聖經經文與屬靈提醒列 -->
@@ -365,11 +447,11 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" id="tabBoard" onclick="switchTab('board')">🧩 64 習慣九宮格</button>
+      <button class="tab-btn active" id="tabBoard" onclick="switchTab('board')">🧩 64 習慣與每日操練</button>
       <button class="tab-btn" id="tabReview" onclick="switchTab('review')">🔭 回顧過去・展望未來</button>
     </div>
 
-    <!-- 分頁一：九宮格 -->
+    <!-- 分頁一：九宮格 + 每日潔淨與誠實操練 -->
     <div class="board-section active" id="boardSection">
       <div class="toolbar">
         <button id="btnEditMode" class="btn active-mode" onclick="setMode('edit')">✏️ 編輯文字</button>
@@ -407,19 +489,19 @@
         <div class="form-grid">
           <div class="field">
             <label>1. 提示（何時、何地、什麼情境觸發？）</label>
-            <input type="text" id="atomicCue" placeholder="例如：早餐喝完溫開水後，在書桌前" />
+            <input type="text" id="atomicCue" placeholder="例如：睡前躺在床上或準備喝溫水時" />
           </div>
           <div class="field">
             <label>2. 渴望（這件事帶來的正向意義或感受？）</label>
-            <input type="text" id="atomicCraving" placeholder="例如：身體輕盈、心裡清明有條理" />
+            <input type="text" id="atomicCraving" placeholder="例如：心裡輕省平安、不被雜念與苦毒捆綁" />
           </div>
           <div class="field">
             <label>3. 反應／兩分鐘法則（最小可行微行動）</label>
-            <input type="text" id="atomicResponse" placeholder="例如：先翻開書讀 2 頁，或伸展 2 分鐘" />
+            <input type="text" id="atomicResponse" placeholder="例如：花 2 分鐘靜默禱告、寫下一句誠實話" />
           </div>
           <div class="field">
             <label>4. 獎賞與環境調整（如何讓它更容易做？）</label>
-            <input type="text" id="atomicReward" placeholder="例如：把水壺/書放在順手處；完成後打勾感恩" />
+            <input type="text" id="atomicReward" placeholder="例如：把手機放遠一點、完成後打勾感恩" />
           </div>
         </div>
         <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
@@ -427,17 +509,48 @@
         </div>
       </div>
 
+      <!-- 每日潔淨與誠實操練卡 -->
+      <div class="card">
+        <h3>
+          <span>🧼 每日潔淨與誠實操練</span>
+          <span style="font-size:0.82rem; color:var(--muted); font-weight:500;">勾選與筆記皆自動儲存，也支援「復原上一個內容」</span>
+        </h3>
+        <div class="practice-list" id="dailyPracticeList"></div>
+      </div>
+
       <div class="note-box">
-        💡 防遺失提醒：資料會自動保存在目前瀏覽器的 <code>localStorage</code>；若更換裝置或定期做年度/月度留存，建議使用「匯出備份」下載 JSON 檔保存。
+        💡 防遺失提醒：所有格子、原子習慣設定、每日操練與回顧紀錄都會自動存於目前瀏覽器的 <code>localStorage</code>；若更換裝置或定期做年度/月度留存，建議使用「匯出備份」下載 JSON 檔保存。
       </div>
     </div>
 
     <!-- 分頁二：回顧過去・展望未來 -->
     <div class="review-section" id="reviewSection">
       <div class="card">
-        <h3>📝 階段性回顧與展望（以恩典與管家職分檢視）</h3>
+        <h3>🪞 回顧時的四個屬靈與誠實鏡子</h3>
+        <div class="mirror-grid">
+          <div class="mirror-box">
+            <strong>1. 誠實省察與認罪</strong>
+            這段時間是不是更快回到神面前，而不是找藉口合理化或陷入內疚？
+          </div>
+          <div class="mirror-box">
+            <strong>2. 言行一致・不虛偽</strong>
+            日常說話與承諾有沒有表裡如一？有沒有少了很多勉強討好與閒話？
+          </div>
+          <div class="mirror-box">
+            <strong>3. 主動修復關係</strong>
+            有沒有踏出道歉或禱告饒恕的一步？心裡還有沒有留著苦毒？
+          </div>
+          <div class="mirror-box">
+            <strong>4. 遠離不潔環境</strong>
+            哪些資訊、娛樂或習慣會挑起負面情緒或私心？下一階段如何設界線？
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📝 階段性回顧與展望</h3>
         <div class="field" style="margin-bottom:10px;">
-          <label>回顧期間（例如：2026年12月第2週 / 2027年第一季）</label>
+          <label>回顧期間（例如：2026年12月第3週 / 2027年第一季）</label>
           <input type="text" id="reviewPeriod" placeholder="輸入回顧期間" />
         </div>
         <div class="form-grid">
@@ -447,7 +560,7 @@
           </div>
           <div class="field">
             <label>🌱 卡關與調整：哪裡需要降低阻力或靠主放手？</label>
-            <textarea id="reviewFriction" placeholder="是不是目標太大或環境不順？哪些地方需要恩典與節制，不自我控告？"></textarea>
+            <textarea id="reviewFriction" placeholder="是不是門檻太高或環境干擾？哪些地方需要恩典與節制，不自我控告？"></textarea>
           </div>
           <div class="field">
             <label>🔭 展望未來：下一階段聚焦的領域與行動</label>
@@ -467,7 +580,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mandala_64_steward_v1";
+    const STORAGE_KEY = "mandala_64_steward_v2";
     const MAX_UNDO = 20;
 
     const verses = [
@@ -477,6 +590,37 @@
       "📖 <strong>加拉太書 5:22-23</strong>：「聖靈所結的果子，就是仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制。」—— 習慣是為了活出更自由、節制與有愛的生活。"
     ];
     let verseIndex = 0;
+
+    const dailyPracticesTemplate = [
+      {
+        id: "honest_self_exam",
+        title: "1. 每天的「誠實省察與認罪」",
+        practice: "每天睡前或安靜的時候，花幾分鐘回顧當天的言行與內心動機。當發現自己有驕傲、嫉妒、發怒或自私的念頭時，不找藉口合理化，而是坦誠向神承認。",
+        focus: "這不是為了讓自己陷入內疚，而是像每天洗澡一樣，不讓污垢累積。",
+        placeholder: "今日省察筆記：今天哪個時刻心裡有驕傲、嫉妒、發怒或自私？向神坦誠了什麼？"
+      },
+      {
+        id: "word_action_consistency",
+        title: "2. 練習「言語和行為的一致」（對付虛偽）",
+        practice: "在日常溝通中練習說誠實話。不為了討好人而說違心之論，不在背後說人閒話，承諾過的事情盡力做到，做不到就坦白道歉。",
+        focus: "讓外在的表現與內心的真實想法一致，不再戴著面具生活。",
+        placeholder: "今日言行檢視：今天說話或答應別人的事，有沒有表裡不一或勉強討好？"
+      },
+      {
+        id: "repair_relationships",
+        title: "3. 主動「修復破裂的關係」",
+        practice: "如果意識到自己的話語或行為傷害了家人、朋友或同事，主動放下身段去道歉、尋求原諒；反過來，如果別人得罪了你，也試著在禱告中選擇饒恕，不讓苦毒留在心裡。",
+        focus: "人際關係中的怨恨與不饒恕，往往是弄髒心靈最常見的原因。",
+        placeholder: "關係與饒恕：今天需要向誰道歉，或為誰在神面前練習饒恕、放下苦毒？"
+      },
+      {
+        id: "guard_environment",
+        title: "4. 有意識地「遠離不潔淨的環境與習慣」",
+        practice: "檢視自己平時接觸的資訊與娛樂（例如網路內容、八卦討論、誘惑性的事物）。如果某些習慣會挑起內心的貪婪、情慾或負面情緒，就果斷設下界線、減少接觸。",
+        focus: "洗乾淨衣服之後，也要避免再次走進泥巴裡。",
+        placeholder: "界線與環境：今天要減少哪一類資訊/娛樂/習慣，或設下什麼界線？"
+      }
+    ];
 
     const defaultData = {
       coreGoal: "忠心作管家\n活出健康與使命\n2027",
@@ -498,8 +642,8 @@
         {
           title: "靈命與心態",
           habits: [
-            "晨間讀經與禱告", "寫下三件感恩", "練習溫和說不", "累了就允許休息",
-            "接納計畫微調", "不自我控告比較", "深呼吸交託擔憂", "睡前數算恩典"
+            "每天誠實省察與認罪", "言行一致・對付虛偽", "主動修復關係與饒恕", "遠離不潔環境與界線",
+            "晨間讀經與禱告", "寫下三件感恩", "累了就允許自己休息", "不自我控告比較"
           ]
         },
         {
@@ -539,7 +683,36 @@
         }
       ],
       doneMap: {},
-      atomicMap: {}, // "p-h": { cue, craving, response, reward }
+      atomicMap: {
+        "2-0": {
+          cue: "每晚準備就寢、關燈躺下前",
+          craving: "心裡坦然平安，不讓累積的念頭帶著睡",
+          response: "花 2 分鐘回顧今天最有起伏的時刻，誠實向神說出來",
+          reward: "在每日操練卡打勾，提醒自己不靠內疚而是靠恩典潔淨"
+        },
+        "2-1": {
+          cue: "與人對話、回覆訊息或答應事情之前",
+          craving: "活出真實、不戴面具、不勉強討好也不說閒話",
+          response: "先停頓 3 秒問自己：這句話真實、有造就且不虛偽嗎？",
+          reward: "感受到內外一致的踏實感"
+        },
+        "2-2": {
+          cue: "察覺話語傷人、氣氛緊繃或心裡起怨恨時",
+          craving: "關係恢復平安，心裡沒有苦毒重擔",
+          response: "先在心裡向神禱告求饒恕與謙卑，再踏出溫和溝通的一步",
+          reward: "關係鬆綁後的釋放與平安"
+        },
+        "2-3": {
+          cue: "拿起手機滑社群、看影片或準備參與聚會/討論時",
+          craving: "守住心靈清潔與專注，不被混亂資訊牽著走",
+          response: "遇到會挑起私心、八卦或負面情緒的內容，立刻關掉或離開",
+          reward: "守住界線後清爽的心境"
+        }
+      },
+      dailyPractice: {
+        checked: {},
+        notes: {}
+      },
       reviews: []
     };
 
@@ -559,6 +732,10 @@
             ...parsed,
             doneMap: parsed.doneMap || {},
             atomicMap: parsed.atomicMap || {},
+            dailyPractice: {
+              checked: (parsed.dailyPractice && parsed.dailyPractice.checked) || {},
+              notes: (parsed.dailyPractice && parsed.dailyPractice.notes) || {}
+            },
             reviews: parsed.reviews || []
           };
         }
@@ -578,19 +755,17 @@
 
     function undoLastAction() {
       if (undoStack.length === 0) return;
-      const prev = JSON.parse(undoStack.pop());
-      state = prev;
+      state = JSON.parse(undoStack.pop());
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       document.getElementById("btnUndo").disabled = undoStack.length === 0;
       renderBoard();
+      renderDailyPractice();
       renderReviews();
       flashStatus("↩️ 已復原上一個內容");
     }
 
     function saveState(recordUndo = true) {
-      if (recordUndo) {
-        pushUndoSnapshot();
-      }
+      if (recordUndo) pushUndoSnapshot();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         flashStatus("💾 已自動儲存至本機");
@@ -601,8 +776,7 @@
     }
 
     function flashStatus(msg) {
-      const el = document.getElementById("saveStatus");
-      el.textContent = msg;
+      document.getElementById("saveStatus").textContent = msg;
     }
 
     function nextVerse() {
@@ -634,6 +808,26 @@
       renderBoard();
     }
 
+    function attachEditableEvents(cell, onInputCb) {
+      let beforeEdit = "";
+      cell.addEventListener("focus", () => {
+        beforeEdit = JSON.stringify(state);
+      });
+      cell.addEventListener("blur", () => {
+        if (JSON.stringify(state) !== beforeEdit) {
+          undoStack.push(beforeEdit);
+          if (undoStack.length > MAX_UNDO) undoStack.shift();
+          document.getElementById("btnUndo").disabled = false;
+        }
+      });
+      cell.addEventListener("input", (e) => {
+        onInputCb(e);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        flashStatus("💾 已自動儲存至本機");
+        updateProgress();
+      });
+    }
+
     function renderBoard() {
       const board = document.getElementById("mandalaBoard");
       board.innerHTML = "";
@@ -653,19 +847,8 @@
               cell.textContent = state.coreGoal;
               cell.setAttribute("data-placeholder", "核心大目標");
               cell.contentEditable = currentMode === "edit";
-              let beforeEdit = "";
-              cell.addEventListener("focus", () => { beforeEdit = JSON.stringify(state); });
-              cell.addEventListener("blur", () => {
-                if (JSON.stringify(state) !== beforeEdit) {
-                  undoStack.push(beforeEdit);
-                  if (undoStack.length > MAX_UNDO) undoStack.shift();
-                  document.getElementById("btnUndo").disabled = false;
-                }
-              });
-              cell.addEventListener("input", (e) => {
+              attachEditableEvents(cell, (e) => {
                 state.coreGoal = e.target.innerText;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                flashStatus("💾 已自動儲存至本機");
               });
             } else {
               const pIdx = outerPositions.indexOf(cellIdx);
@@ -674,22 +857,11 @@
               cell.setAttribute("data-placeholder", `領域 ${pIdx + 1}`);
               cell.setAttribute("data-center-pillar", pIdx);
               cell.contentEditable = currentMode === "edit";
-              let beforeEdit = "";
-              cell.addEventListener("focus", () => { beforeEdit = JSON.stringify(state); });
-              cell.addEventListener("blur", () => {
-                if (JSON.stringify(state) !== beforeEdit) {
-                  undoStack.push(beforeEdit);
-                  if (undoStack.length > MAX_UNDO) undoStack.shift();
-                  document.getElementById("btnUndo").disabled = false;
-                }
-              });
-              cell.addEventListener("input", (e) => {
+              attachEditableEvents(cell, (e) => {
                 const val = e.target.innerText;
                 state.pillars[pIdx].title = val;
                 const mirror = document.querySelector(`[data-outer-pillar="${pIdx}"]`);
                 if (mirror && mirror.innerText !== val) mirror.innerText = val;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                flashStatus("💾 已自動儲存至本機");
               });
             }
             subGrid.appendChild(cell);
@@ -706,22 +878,11 @@
               cell.setAttribute("data-placeholder", `領域 ${pIdx + 1}`);
               cell.setAttribute("data-outer-pillar", pIdx);
               cell.contentEditable = currentMode === "edit";
-              let beforeEdit = "";
-              cell.addEventListener("focus", () => { beforeEdit = JSON.stringify(state); });
-              cell.addEventListener("blur", () => {
-                if (JSON.stringify(state) !== beforeEdit) {
-                  undoStack.push(beforeEdit);
-                  if (undoStack.length > MAX_UNDO) undoStack.shift();
-                  document.getElementById("btnUndo").disabled = false;
-                }
-              });
-              cell.addEventListener("input", (e) => {
+              attachEditableEvents(cell, (e) => {
                 const val = e.target.innerText;
                 state.pillars[pIdx].title = val;
                 const mirror = document.querySelector(`[data-center-pillar="${pIdx}"]`);
                 if (mirror && mirror.innerText !== val) mirror.innerText = val;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                flashStatus("💾 已自動儲存至本機");
               });
             } else {
               const hIdx = outerPositions.indexOf(cellIdx);
@@ -735,30 +896,15 @@
                 dot.title = "已設定原子習慣實作";
                 cell.appendChild(dot);
               }
-              const textNode = document.createTextNode(state.pillars[pIdx].habits[hIdx]);
-              cell.appendChild(textNode);
+              cell.appendChild(document.createTextNode(state.pillars[pIdx].habits[hIdx]));
               cell.setAttribute("data-placeholder", "小習慣");
               cell.contentEditable = currentMode === "edit";
 
-              let beforeEdit = "";
-              cell.addEventListener("focus", () => { beforeEdit = JSON.stringify(state); });
-              cell.addEventListener("blur", () => {
-                if (JSON.stringify(state) !== beforeEdit) {
-                  undoStack.push(beforeEdit);
-                  if (undoStack.length > MAX_UNDO) undoStack.shift();
-                  document.getElementById("btnUndo").disabled = false;
-                }
-              });
-
-              cell.addEventListener("input", (e) => {
-                const dotEl = e.target.querySelector(".atomic-dot");
+              attachEditableEvents(cell, (e) => {
                 const clone = e.target.cloneNode(true);
                 const cloneDot = clone.querySelector(".atomic-dot");
                 if (cloneDot) cloneDot.remove();
                 state.pillars[pIdx].habits[hIdx] = clone.innerText;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                flashStatus("💾 已自動儲存至本機");
-                updateProgress();
               });
 
               cell.addEventListener("click", () => {
@@ -778,6 +924,79 @@
         board.appendChild(subGrid);
       }
       updateProgress();
+    }
+
+    function renderDailyPractice() {
+      const container = document.getElementById("dailyPracticeList");
+      container.innerHTML = "";
+
+      dailyPracticesTemplate.forEach((item) => {
+        const isChecked = Boolean(state.dailyPractice.checked[item.id]);
+        const noteVal = state.dailyPractice.notes[item.id] || "";
+
+        const card = document.createElement("div");
+        card.className = "practice-item" + (isChecked ? " checked" : "");
+
+        const header = document.createElement("div");
+        header.className = "practice-header";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = `chk_${item.id}`;
+        checkbox.checked = isChecked;
+        checkbox.addEventListener("change", () => {
+          pushUndoSnapshot();
+          state.dailyPractice.checked[item.id] = checkbox.checked;
+          saveState(false);
+          renderDailyPractice();
+        });
+
+        const label = document.createElement("label");
+        label.className = "practice-title";
+        label.htmlFor = `chk_${item.id}`;
+        label.textContent = item.title;
+
+        header.appendChild(checkbox);
+        header.appendChild(label);
+
+        const desc = document.createElement("div");
+        desc.className = "practice-desc";
+        desc.innerHTML = `
+          <p><strong>具體做法：</strong>${escapeHtml(item.practice)}</p>
+          <p><strong>重點：</strong>${escapeHtml(item.focus)}</p>
+        `;
+
+        const noteWrap = document.createElement("div");
+        noteWrap.className = "practice-note-wrap";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = noteVal;
+        input.placeholder = item.placeholder;
+
+        let beforeNote = "";
+        input.addEventListener("focus", () => {
+          beforeNote = JSON.stringify(state);
+        });
+        input.addEventListener("blur", () => {
+          if (JSON.stringify(state) !== beforeNote) {
+            undoStack.push(beforeNote);
+            if (undoStack.length > MAX_UNDO) undoStack.shift();
+            document.getElementById("btnUndo").disabled = false;
+          }
+        });
+        input.addEventListener("input", () => {
+          state.dailyPractice.notes[item.id] = input.value;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          flashStatus("💾 已自動儲存至本機");
+        });
+
+        noteWrap.appendChild(input);
+        card.appendChild(header);
+        card.appendChild(desc);
+        card.appendChild(noteWrap);
+        container.appendChild(card);
+      });
     }
 
     function hasAtomicData(item) {
@@ -844,11 +1063,14 @@
       pushUndoSnapshot();
       const keptReviews = state.reviews || [];
       const keptAtomic = state.atomicMap || {};
+      const keptPractice = state.dailyPractice || { checked: {}, notes: {} };
       state = JSON.parse(JSON.stringify(defaultData));
       state.reviews = keptReviews;
-      state.atomicMap = keptAtomic;
+      state.atomicMap = { ...state.atomicMap, ...keptAtomic };
+      state.dailyPractice = keptPractice;
       saveState(false);
       renderBoard();
+      renderDailyPractice();
     }
 
     function saveReviewEntry() {
@@ -931,10 +1153,15 @@
               ...imported,
               doneMap: imported.doneMap || {},
               atomicMap: imported.atomicMap || {},
+              dailyPractice: {
+                checked: (imported.dailyPractice && imported.dailyPractice.checked) || {},
+                notes: (imported.dailyPractice && imported.dailyPractice.notes) || {}
+              },
               reviews: imported.reviews || []
             };
             saveState(false);
             renderBoard();
+            renderDailyPractice();
             renderReviews();
             alert("備份匯入成功！");
           } else {
@@ -949,6 +1176,7 @@
     }
 
     renderBoard();
+    renderDailyPractice();
     renderReviews();
   </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>曼陀羅 64 習慣 × 每日潔淨操練 × 回顧展望</title>
+  <title>更新小管家</title>
   <style>
     :root {
       --bg: #f6f5f0;
@@ -17,6 +17,8 @@
       --pillar-bg: #fbf6ef;
       --done-bg: #e7f4eb;
       --done-ink: #1b6e35;
+      --future-bg: #eef4fb;
+      --future-ink: #1e4f8a;
       --danger: #a62639;
     }
 
@@ -41,8 +43,9 @@
     }
 
     header h1 {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
+      letter-spacing: 0.03em;
       margin-bottom: 4px;
     }
 
@@ -62,10 +65,7 @@
       gap: 10px;
     }
 
-    .verse-content {
-      flex: 1;
-      min-width: 240px;
-    }
+    .verse-content { flex: 1; min-width: 240px; }
 
     .verse-tag {
       display: inline-block;
@@ -165,6 +165,11 @@
     .badge.done {
       background: var(--done-bg);
       color: var(--done-ink);
+    }
+
+    .badge.future {
+      background: var(--future-bg);
+      color: var(--future-ink);
     }
 
     .board-wrapper {
@@ -332,7 +337,99 @@
 
     .field textarea { min-height: 76px; resize: vertical; }
 
-    /* 每日潔淨與誠實操練卡片 */
+    /* 行事曆導覽列 */
+    .cal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .cal-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-date-input {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      background: #fcfbf8;
+      color: var(--ink);
+    }
+
+    .cal-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .cal-day-pill {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      background: #fcfbf8;
+      cursor: pointer;
+      font-size: 0.78rem;
+      min-width: 78px;
+    }
+
+    .cal-day-pill.selected {
+      background: var(--border-dark);
+      color: #fff;
+      border-color: var(--border-dark);
+    }
+
+    .cal-day-pill.has-entry:not(.selected) {
+      border-color: var(--accent);
+      background: #fff9f2;
+    }
+
+    .cal-dot-row {
+      margin-top: 3px;
+      font-size: 0.68rem;
+      opacity: 0.85;
+    }
+
+    .cal-practice-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .cal-practice-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fcfbf8;
+      font-size: 0.85rem;
+    }
+
+    .cal-practice-row input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.83rem;
+      background: #fff;
+    }
+
     .practice-list {
       display: flex;
       flex-direction: column;
@@ -382,13 +479,9 @@
       margin-bottom: 8px;
     }
 
-    .practice-desc p {
-      margin-bottom: 3px;
-    }
+    .practice-desc p { margin-bottom: 3px; }
 
-    .practice-note-wrap {
-      margin-left: 28px;
-    }
+    .practice-note-wrap { margin-left: 28px; }
 
     .practice-note-wrap input {
       width: 100%;
@@ -400,9 +493,7 @@
       font-family: inherit;
     }
 
-    .practice-note-wrap input::placeholder {
-      color: #a39f94;
-    }
+    .practice-note-wrap input::placeholder { color: #a39f94; }
 
     .mirror-grid {
       display: grid;
@@ -425,8 +516,8 @@
       margin-bottom: 4px;
     }
 
-    .board-section, .review-section { display: none; }
-    .board-section.active, .review-section.active { display: block; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
 
     .history-list {
       display: flex;
@@ -461,7 +552,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>曼陀羅 64 習慣・管家與微行動版</h1>
+      <h1>更新小管家</h1>
     </header>
 
     <!-- 每日自動輪換聖經經文列 -->
@@ -472,31 +563,33 @@
 
     <div class="tabs">
       <button class="tab-btn active" id="tabBoard" onclick="switchTab('board')">🧩 64 習慣與每日操練</button>
-      <button class="tab-btn" id="tabReview" onclick="switchTab('review')">🔭 回顧過去・展望未來</button>
+      <button class="tab-btn" id="tabCalendar" onclick="switchTab('calendar')">📅 行事曆時間軸（過去・今天・未來）</button>
+      <button class="tab-btn" id="tabReview" onclick="switchTab('review')">🔭 階段回顧與展望</button>
+    </div>
+
+    <!-- 共用頂部工具列 -->
+    <div class="toolbar">
+      <button id="btnEditMode" class="btn active-mode" onclick="setMode('edit')">✏️ 編輯文字</button>
+      <button id="btnCheckMode" class="btn" onclick="setMode('check')">✅ 習慣達成打勾</button>
+      <button id="btnAtomicMode" class="btn" onclick="setMode('atomic')">⚛️ 原子習慣與養成條件</button>
+      <button id="btnUndo" class="btn" onclick="undoLastAction()" disabled>↩️ 復原上一個內容</button>
+      <button class="btn" onclick="exportJSON()">⬇️ 匯出備份</button>
+      <button class="btn" onclick="document.getElementById('importFile').click()">⬆️ 匯入備份</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      <button class="btn btn-danger" onclick="clearAllHabits()">🧹 清空九宮格</button>
+      <button class="btn" onclick="resetToDefault()">↺ 還原預設</button>
+    </div>
+
+    <div class="status-strip">
+      <div>
+        <span class="badge" id="saveStatus">💾 已自動儲存至本機</span>
+        <span style="margin-left:8px;" id="modeHint">點選格子可直接修改文字</span>
+      </div>
+      <span class="badge done" id="progressBadge">已養成達成：0 / 64</span>
     </div>
 
     <!-- 分頁一：九宮格 + 每日潔淨與誠實操練 -->
-    <div class="board-section active" id="boardSection">
-      <div class="toolbar">
-        <button id="btnEditMode" class="btn active-mode" onclick="setMode('edit')">✏️ 編輯文字</button>
-        <button id="btnCheckMode" class="btn" onclick="setMode('check')">✅ 習慣達成打勾</button>
-        <button id="btnAtomicMode" class="btn" onclick="setMode('atomic')">⚛️ 原子習慣與養成條件</button>
-        <button id="btnUndo" class="btn" onclick="undoLastAction()" disabled>↩️ 復原上一個內容</button>
-        <button class="btn" onclick="exportJSON()">⬇️ 匯出備份</button>
-        <button class="btn" onclick="document.getElementById('importFile').click()">⬆️ 匯入備份</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
-        <button class="btn btn-danger" onclick="clearAllHabits()">🧹 清空全部</button>
-        <button class="btn" onclick="resetToDefault()">↺ 還原預設</button>
-      </div>
-
-      <div class="status-strip">
-        <div>
-          <span class="badge" id="saveStatus">💾 已自動儲存至本機</span>
-          <span style="margin-left:8px;" id="modeHint">點選格子可直接修改文字</span>
-        </div>
-        <span class="badge done" id="progressBadge">已養成達成：0 / 64</span>
-      </div>
-
+    <div class="tab-section active" id="boardSection">
       <div class="board-wrapper">
         <div class="mandala-board" id="mandalaBoard"></div>
       </div>
@@ -551,12 +644,66 @@
       </div>
 
       <div class="note-box">
-        💡 防遺失提醒：所有格子、養成條件、達成日期、每日操練與回顧紀錄都會自動存於目前瀏覽器的 <code>localStorage</code>；建議定期按「⬇️ 匯出備份」下載 JSON 檔留存。
+        💡 防遺失提醒：所有格子、養成條件、達成日期、每日操練、行事曆紀錄與回顧都會自動存於目前瀏覽器的 <code>localStorage</code>；建議定期按「⬇️ 匯出備份」下載 JSON 檔留存。
       </div>
     </div>
 
-    <!-- 分頁二：回顧過去・展望未來 -->
-    <div class="review-section" id="reviewSection">
+    <!-- 分頁二：行事曆時間軸（過去・今天・未來） -->
+    <div class="tab-section" id="calendarSection">
+      <div class="card">
+        <div class="cal-nav">
+          <div class="cal-nav-group">
+            <button class="btn" onclick="shiftCalendarDays(-7)">« 前一週</button>
+            <button class="btn" onclick="shiftCalendarDays(-1)">‹ 前一天</button>
+            <button class="btn active-mode" onclick="jumpToToday()">今天</button>
+            <button class="btn" onclick="shiftCalendarDays(1)">後一天 ›</button>
+            <button class="btn" onclick="shiftCalendarDays(7)">後一週 »</button>
+          </div>
+          <div class="cal-nav-group">
+            <input type="date" id="calDatePicker" class="cal-date-input" onchange="onDatePickerChange(event)" />
+            <span class="badge" id="calTimeRelation">今天</span>
+          </div>
+        </div>
+
+        <!-- 7 天快速時間列 -->
+        <div class="cal-strip" id="calWeekStrip"></div>
+
+        <h3 id="calSelectedHeading">2026-12-15 紀錄與展望</h3>
+        <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
+          往回翻可以看過去寫的省察、操練與展望；選未來日期則可提前寫下計畫、界線或代禱事項。
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>📌 當日焦點／觀察或未來排程</label>
+            <textarea id="calFocusInput" placeholder="過去：今天完成了什麼、心裡有什麼感受？&#10;今天/未來：這一天想聚焦哪個小習慣或安排？"></textarea>
+          </div>
+          <div class="field">
+            <label>🙏 感恩、省察或代禱事項</label>
+            <textarea id="calPrayerInput" placeholder="寫下神的恩典、誠實省察的念頭，或需要交託禱告的事項"></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label style="display:block; font-size:0.82rem; font-weight:600; color:#444; margin-bottom:4px;">
+            🧼 該日 4 項潔淨與誠實操練
+          </label>
+          <div class="cal-practice-mini" id="calPracticeMini"></div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn active-mode" onclick="saveCalendarDay()">💾 儲存這一日的內容</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🗂️ 已寫過的日期索引（過去與未來）</h3>
+        <div class="history-list" id="calSavedIndex"></div>
+      </div>
+    </div>
+
+    <!-- 分頁三：階段回顧與展望 -->
+    <div class="tab-section" id="reviewSection">
       <div class="card">
         <h3>🪞 回顧時的四個屬靈與誠實鏡子</h3>
         <div class="mirror-grid">
@@ -612,10 +759,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mandala_64_steward_v3";
+    const STORAGE_KEY = "mandala_64_steward_v4";
     const MAX_UNDO = 20;
 
-    // 每日自動輪換經文庫（依當天日期自動挑選，亦可手動切換）
     const verses = [
       {
         ref: "箴言 16:9",
@@ -682,6 +828,7 @@
     const dailyPracticesTemplate = [
       {
         id: "honest_self_exam",
+        shortTitle: "1. 誠實省察與認罪",
         title: "1. 每天的「誠實省察與認罪」",
         practice: "每天睡前或安靜的時候，花幾分鐘回顧當天的言行與內心動機。當發現自己有驕傲、嫉妒、發怒或自私的念頭時，不找藉口合理化，而是坦誠向神承認。",
         focus: "這不是為了讓自己陷入內疚，而是像每天洗澡一樣，不讓污垢累積。",
@@ -689,6 +836,7 @@
       },
       {
         id: "word_action_consistency",
+        shortTitle: "2. 言行一致・對付虛偽",
         title: "2. 練習「言語和行為的一致」（對付虛偽）",
         practice: "在日常溝通中練習說誠實話。不為了討好人而說違心之論，不在背後說人閒話，承諾過的事情盡力做到，做不到就坦白道歉。",
         focus: "讓外在的表現與內心的真實想法一致，不再戴著面具生活。",
@@ -696,6 +844,7 @@
       },
       {
         id: "repair_relationships",
+        shortTitle: "3. 主動修復關係",
         title: "3. 主動「修復破裂的關係」",
         practice: "如果意識到自己的話語或行為傷害了家人、朋友或同事，主動放下身段去道歉、尋求原諒；反過來，如果別人得罪了你，也試著在禱告中選擇饒恕，不讓苦毒留在心裡。",
         focus: "人際關係中的怨恨與不饒恕，往往是弄髒心靈最常見的原因。",
@@ -703,6 +852,7 @@
       },
       {
         id: "guard_environment",
+        shortTitle: "4. 遠離不潔環境",
         title: "4. 有意識地「遠離不潔淨的環境與習慣」",
         practice: "檢視自己平時接觸的資訊與娛樂（例如網路內容、八卦討論、誘惑性的事物）。如果某些習慣會挑起內心的貪婪、情慾或負面情緒，就果斷設下界線、減少接觸。",
         focus: "洗乾淨衣服之後，也要避免再次走進泥巴裡。",
@@ -770,7 +920,7 @@
           ]
         }
       ],
-      doneMap: {}, // "p-h": "2026/12/15" 或 true
+      doneMap: {},
       atomicMap: {
         "2-0": {
           cue: "每晚準備就寢、關燈躺下前",
@@ -809,6 +959,7 @@
         checked: {},
         notes: {}
       },
+      calendarEntries: {},
       reviews: []
     };
 
@@ -818,6 +969,13 @@
     let currentMode = "edit";
     let selectedAtomicKey = null;
 
+    function toIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
     function formatTodayDate() {
       const now = new Date();
       const y = now.getFullYear();
@@ -826,9 +984,13 @@
       return `${y}/${m}/${d}`;
     }
 
+    let selectedCalDate = toIsoDate(new Date());
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("mandala_64_steward_v2");
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem("mandala_64_steward_v3")
+          || localStorage.getItem("mandala_64_steward_v2");
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
@@ -840,6 +1002,7 @@
               checked: (parsed.dailyPractice && parsed.dailyPractice.checked) || {},
               notes: (parsed.dailyPractice && parsed.dailyPractice.notes) || {}
             },
+            calendarEntries: parsed.calendarEntries || {},
             reviews: parsed.reviews || []
           };
         }
@@ -864,6 +1027,7 @@
       document.getElementById("btnUndo").disabled = undoStack.length === 0;
       renderBoard();
       renderDailyPractice();
+      renderCalendarView();
       renderReviews();
       if (selectedAtomicKey) {
         const [pIdx, hIdx] = selectedAtomicKey.split("-").map(Number);
@@ -889,9 +1053,14 @@
 
     function switchTab(tab) {
       document.getElementById("tabBoard").classList.toggle("active", tab === "board");
+      document.getElementById("tabCalendar").classList.toggle("active", tab === "calendar");
       document.getElementById("tabReview").classList.toggle("active", tab === "review");
+
       document.getElementById("boardSection").classList.toggle("active", tab === "board");
+      document.getElementById("calendarSection").classList.toggle("active", tab === "calendar");
       document.getElementById("reviewSection").classList.toggle("active", tab === "review");
+
+      if (tab === "calendar") renderCalendarView();
       if (tab === "review") renderReviews();
     }
 
@@ -1009,7 +1178,6 @@
 
               cell.appendChild(document.createTextNode(state.pillars[pIdx].habits[hIdx]));
 
-              // 若已達成且有紀錄日期，顯示達成日期小標籤
               const achievedDate = typeof doneValue === "string"
                 ? doneValue
                 : (atomicInfo && atomicInfo.achievedDate);
@@ -1113,9 +1281,7 @@
         input.placeholder = item.placeholder;
 
         let beforeNote = "";
-        input.addEventListener("focus", () => {
-          beforeNote = JSON.stringify(state);
-        });
+        input.addEventListener("focus", () => { beforeNote = JSON.stringify(state); });
         input.addEventListener("blur", () => {
           if (JSON.stringify(state) !== beforeNote) {
             undoStack.push(beforeNote);
@@ -1135,6 +1301,161 @@
         card.appendChild(noteWrap);
         container.appendChild(card);
       });
+    }
+
+    /* 行事曆時間軸邏輯 */
+    function shiftCalendarDays(deltaDays) {
+      const [y, m, d] = selectedCalDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      selectedCalDate = toIsoDate(dt);
+      renderCalendarView();
+    }
+
+    function jumpToToday() {
+      selectedCalDate = toIsoDate(new Date());
+      renderCalendarView();
+    }
+
+    function onDatePickerChange(e) {
+      if (e.target.value) {
+        selectedCalDate = e.target.value;
+        renderCalendarView();
+      }
+    }
+
+    function getTimeRelationLabel(isoDate) {
+      const todayIso = toIsoDate(new Date());
+      if (isoDate < todayIso) return { text: "過去紀錄", cls: "badge" };
+      if (isoDate > todayIso) return { text: "未來排程／展望", cls: "badge future" };
+      return { text: "今天", cls: "badge done" };
+    }
+
+    function renderCalendarView() {
+      document.getElementById("calDatePicker").value = selectedCalDate;
+      const rel = getTimeRelationLabel(selectedCalDate);
+      const relBadge = document.getElementById("calTimeRelation");
+      relBadge.textContent = rel.text;
+      relBadge.className = rel.cls;
+
+      const [y, m, d] = selectedCalDate.split("-").map(Number);
+      const baseDt = new Date(y, m - 1, d);
+      const weekNames = ["日", "一", "二", "三", "四", "五", "六"];
+      const strip = document.getElementById("calWeekStrip");
+      strip.innerHTML = "";
+
+      for (let offset = -3; offset <= 3; offset++) {
+        const cur = new Date(y, m - 1, d + offset);
+        const iso = toIsoDate(cur);
+        const hasEntry = Boolean(state.calendarEntries[iso]);
+        const pill = document.createElement("div");
+        pill.className = "cal-day-pill"
+          + (iso === selectedCalDate ? " selected" : "")
+          + (hasEntry ? " has-entry" : "");
+        pill.innerHTML = `
+          <div>${cur.getMonth() + 1}/${cur.getDate()} (週${weekNames[cur.getDay()]})</div>
+          <div class="cal-dot-row">${hasEntry ? "● 已寫紀錄" : "・"}</div>
+        `;
+        pill.addEventListener("click", () => {
+          selectedCalDate = iso;
+          renderCalendarView();
+        });
+        strip.appendChild(pill);
+      }
+
+      const weekdayStr = `週${weekNames[baseDt.getDay()]}`;
+      document.getElementById("calSelectedHeading").textContent =
+        `${selectedCalDate}（${weekdayStr}）・${rel.text}`;
+
+      const entry = state.calendarEntries[selectedCalDate] || {
+        focus: "",
+        prayer: "",
+        checked: {},
+        notes: {}
+      };
+
+      document.getElementById("calFocusInput").value = entry.focus || "";
+      document.getElementById("calPrayerInput").value = entry.prayer || "";
+
+      const miniBox = document.getElementById("calPracticeMini");
+      miniBox.innerHTML = "";
+      dailyPracticesTemplate.forEach((p) => {
+        const row = document.createElement("div");
+        row.className = "cal-practice-row";
+        const chkId = `cal_${selectedCalDate}_${p.id}`;
+        const isChk = Boolean(entry.checked && entry.checked[p.id]);
+        const noteTxt = (entry.notes && entry.notes[p.id]) || "";
+
+        row.innerHTML = `
+          <input type="checkbox" id="${chkId}" ${isChk ? "checked" : ""} />
+          <label for="${chkId}" style="font-weight:600; cursor:pointer; min-width:150px;">${p.shortTitle}</label>
+          <input type="text" data-cal-note="${p.id}" value="${escapeHtml(noteTxt)}" placeholder="${escapeHtml(p.placeholder)}" />
+        `;
+        miniBox.appendChild(row);
+      });
+
+      renderCalendarIndex();
+    }
+
+    function saveCalendarDay() {
+      pushUndoSnapshot();
+      const focus = document.getElementById("calFocusInput").value.trim();
+      const prayer = document.getElementById("calPrayerInput").value.trim();
+      const checked = {};
+      const notes = {};
+
+      dailyPracticesTemplate.forEach((p) => {
+        const chkEl = document.getElementById(`cal_${selectedCalDate}_${p.id}`);
+        const noteEl = document.querySelector(`#calPracticeMini [data-cal-note="${p.id}"]`);
+        if (chkEl && chkEl.checked) checked[p.id] = true;
+        if (noteEl && noteEl.value.trim()) notes[p.id] = noteEl.value.trim();
+      });
+
+      const hasAnyContent = focus || prayer || Object.keys(checked).length > 0 || Object.keys(notes).length > 0;
+      if (!hasAnyContent) {
+        delete state.calendarEntries[selectedCalDate];
+      } else {
+        state.calendarEntries[selectedCalDate] = {
+          focus,
+          prayer,
+          checked,
+          notes,
+          updatedAt: new Date().toLocaleString("zh-TW")
+        };
+      }
+
+      saveState(false);
+      renderCalendarView();
+      flashStatus(`📅 已儲存 ${selectedCalDate} 的行事曆紀錄`);
+    }
+
+    function renderCalendarIndex() {
+      const box = document.getElementById("calSavedIndex");
+      const dates = Object.keys(state.calendarEntries || {}).sort().reverse();
+      if (dates.length === 0) {
+        box.innerHTML = `<p style="font-size:0.86rem; color:var(--muted);">尚無已儲存的日期紀錄。你可以往前翻看過去補記，或往未來日期預寫計畫並按「儲存這一日的內容」。</p>`;
+        return;
+      }
+
+      box.innerHTML = dates.map((d) => {
+        const item = state.calendarEntries[d];
+        const rel = getTimeRelationLabel(d);
+        return `
+          <div class="history-item" style="cursor:pointer;" onclick="selectCalendarDate('${d}')">
+            <div class="history-meta">
+              <strong>${escapeHtml(d)}（${escapeHtml(rel.text)}）</strong>
+              <span>點擊查看／編輯</span>
+            </div>
+            ${item.focus ? `<div style="margin-bottom:4px;"><strong>📌 焦點／排程：</strong>${escapeHtml(item.focus)}</div>` : ""}
+            ${item.prayer ? `<div><strong>🙏 感恩／省察／代禱：</strong>${escapeHtml(item.prayer)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectCalendarDate(isoDate) {
+      selectedCalDate = isoDate;
+      renderCalendarView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function hasAtomicData(item) {
@@ -1183,7 +1504,6 @@
         achievedDate
       };
 
-      // 若手動填寫達成日期，同步標記為已達成；若清空日期，維持原狀態或同步
       if (achievedDate) {
         state.doneMap[selectedAtomicKey] = achievedDate;
       }
@@ -1204,7 +1524,7 @@
     }
 
     function clearAllHabits() {
-      if (!confirm("確定要清空所有格子的文字與打卡嗎？可先按「復原上一個內容」救回。")) return;
+      if (!confirm("確定要清空九宮格的文字與打卡嗎？可先按「復原上一個內容」救回。")) return;
       pushUndoSnapshot();
       state.coreGoal = "";
       state.pillars = Array.from({ length: 8 }, () => ({ title: "", habits: Array(8).fill("") }));
@@ -1219,13 +1539,16 @@
       const keptReviews = state.reviews || [];
       const keptAtomic = state.atomicMap || {};
       const keptPractice = state.dailyPractice || { checked: {}, notes: {} };
+      const keptCalendar = state.calendarEntries || {};
       state = JSON.parse(JSON.stringify(defaultData));
       state.reviews = keptReviews;
       state.atomicMap = { ...state.atomicMap, ...keptAtomic };
       state.dailyPractice = keptPractice;
+      state.calendarEntries = keptCalendar;
       saveState(false);
       renderBoard();
       renderDailyPractice();
+      renderCalendarView();
     }
 
     function saveReviewEntry() {
@@ -1289,7 +1612,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `mandala-steward-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `update-steward-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1312,11 +1635,13 @@
                 checked: (imported.dailyPractice && imported.dailyPractice.checked) || {},
                 notes: (imported.dailyPractice && imported.dailyPractice.notes) || {}
               },
+              calendarEntries: imported.calendarEntries || {},
               reviews: imported.reviews || []
             };
             saveState(false);
             renderBoard();
             renderDailyPractice();
+            renderCalendarView();
             renderReviews();
             alert("備份匯入成功！");
           } else {
@@ -1333,6 +1658,7 @@
     renderVerseBanner(true);
     renderBoard();
     renderDailyPractice();
+    renderCalendarView();
     renderReviews();
   </script>
 </body>

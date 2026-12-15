@@ -185,7 +185,7 @@
       border: 2.5px solid var(--border-dark);
       background: var(--border-dark);
       gap: 2px;
-      min-width: 720px;
+      min-width: 750px;
       aspect-ratio: 1 / 1;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
     }
@@ -205,10 +205,13 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 6px;
-      font-size: 0.82rem;
-      line-height: 1.28;
-      word-break: break-word;
+      padding: 7px 6px;
+      font-size: 0.81rem;
+      line-height: 1.38;
+      letter-spacing: 0.01em;
+      word-break: normal;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
       cursor: text;
       position: relative;
       transition: background 0.15s ease;
@@ -234,14 +237,16 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      line-height: 1.35;
     }
 
     .cell.pillar-title {
       background: var(--pillar-bg);
       color: #9e4b10;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
+      line-height: 1.35;
     }
 
     .check-mode .cell.habit-cell,
@@ -270,8 +275,9 @@
       font-size: 0.65rem;
       font-weight: 500;
       color: #25683b;
-      margin-top: 2px;
-      opacity: 0.9;
+      margin-top: 3px;
+      line-height: 1.15;
+      opacity: 0.92;
     }
 
     .cell.has-atomic .atomic-dot {
@@ -337,7 +343,6 @@
 
     .field textarea { min-height: 76px; resize: vertical; }
 
-    /* 行事曆導覽列 */
     .cal-nav {
       display: flex;
       flex-wrap: wrap;
@@ -555,7 +560,6 @@
       <h1>更新小管家</h1>
     </header>
 
-    <!-- 每日自動輪換聖經經文列 -->
     <div class="verse-banner">
       <div class="verse-content" id="verseText"></div>
       <button type="button" onclick="nextVerse()">換一句經文提醒</button>
@@ -567,7 +571,6 @@
       <button class="tab-btn" id="tabReview" onclick="switchTab('review')">🔭 階段回顧與展望</button>
     </div>
 
-    <!-- 共用頂部工具列 -->
     <div class="toolbar">
       <button id="btnEditMode" class="btn active-mode" onclick="setMode('edit')">✏️ 編輯文字</button>
       <button id="btnCheckMode" class="btn" onclick="setMode('check')">✅ 習慣達成打勾</button>
@@ -588,13 +591,11 @@
       <span class="badge done" id="progressBadge">已養成達成：0 / 64</span>
     </div>
 
-    <!-- 分頁一：九宮格 + 每日潔淨與誠實操練 -->
     <div class="tab-section active" id="boardSection">
       <div class="board-wrapper">
         <div class="mandala-board" id="mandalaBoard"></div>
       </div>
 
-      <!-- 原子習慣與養成條件設定面板 -->
       <div class="panel" id="atomicPanel">
         <h2>
           <span id="atomicTitle">原子習慣與養成條件設定</span>
@@ -634,7 +635,6 @@
         </div>
       </div>
 
-      <!-- 每日潔淨與誠實操練卡 -->
       <div class="card">
         <h3>
           <span>🧼 每日潔淨與誠實操練</span>
@@ -648,7 +648,6 @@
       </div>
     </div>
 
-    <!-- 分頁二：行事曆時間軸（過去・今天・未來） -->
     <div class="tab-section" id="calendarSection">
       <div class="card">
         <div class="cal-nav">
@@ -665,10 +664,9 @@
           </div>
         </div>
 
-        <!-- 7 天快速時間列 -->
         <div class="cal-strip" id="calWeekStrip"></div>
 
-        <h3 id="calSelectedHeading">2026-12-15 紀錄與展望</h3>
+        <h3 id="calSelectedHeading">紀錄與展望</h3>
         <p style="font-size:0.83rem; color:var(--muted); margin-bottom:10px;">
           往回翻可以看過去寫的省察、操練與展望；選未來日期則可提前寫下計畫、界線或代禱事項。
         </p>
@@ -702,7 +700,6 @@
       </div>
     </div>
 
-    <!-- 分頁三：階段回顧與展望 -->
     <div class="tab-section" id="reviewSection">
       <div class="card">
         <h3>🪞 回顧時的四個屬靈與誠實鏡子</h3>
@@ -759,8 +756,53 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mandala_64_steward_v4";
+    const STORAGE_KEY = "mandala_64_steward_v5";
     const MAX_UNDO = 20;
+
+    /**
+     * 智慧均衡斷行：避免格內文字出現「上面排很多字、最後一行只有 1 個字」
+     * 若文字原本已含換行，保留使用者手動換行；否則依字數適度拆成 2~3 行均勻分布
+     */
+    function balanceCellText(rawText, maxCharsPerLine = 5) {
+      if (!rawText) return "";
+      const cleaned = rawText.replace(/\r/g, "").trim();
+      if (!cleaned) return "";
+      if (cleaned.includes("\n")) {
+        return cleaned.split("\n").map(line => line.trim()).filter(Boolean).join("\n");
+      }
+
+      const chars = Array.from(cleaned);
+      const len = chars.length;
+      if (len <= maxCharsPerLine) return cleaned;
+
+      // 計算最適行數（最多 3 行），讓每行字數盡量平均，避免尾行只剩 1 字
+      let linesCount = Math.ceil(len / maxCharsPerLine);
+      if (linesCount > 3) linesCount = 3;
+
+      const baseSize = Math.floor(len / linesCount);
+      let remainder = len % linesCount;
+
+      const lines = [];
+      let cursor = 0;
+      for (let i = 0; i < linesCount; i++) {
+        const take = baseSize + (remainder > 0 ? 1 : 0);
+        if (remainder > 0) remainder--;
+        lines.push(chars.slice(cursor, cursor + take).join(""));
+        cursor += take;
+      }
+
+      // 防止最後一行只有 1 個字（當 len >= 3 時）
+      if (lines.length >= 2 && Array.from(lines[lines.length - 1]).length === 1) {
+        const prevChars = Array.from(lines[lines.length - 2]);
+        if (prevChars.length > 2) {
+          const moved = prevChars.pop();
+          lines[lines.length - 2] = prevChars.join("");
+          lines[lines.length - 1] = moved + lines[lines.length - 1];
+        }
+      }
+
+      return lines.join("\n");
+    }
 
     const verses = [
       {
@@ -864,56 +906,56 @@
       coreGoal: "忠心作管家\n活出健康與使命\n2027",
       pillars: [
         {
-          title: "作息與安息",
+          title: "作息安息",
           habits: [
             "固定時間起床", "睡前遠離螢幕", "保持空間清爽", "早晨喝溫開水",
-            "每週規律運動", "睡前伸展放鬆", "保留安息與留白", "不熬夜硬撐"
+            "每週規律運動", "睡前伸展放鬆", "保留安息留白", "不熬夜硬撐"
           ]
         },
         {
-          title: "身體與健康",
+          title: "身體健康",
           habits: [
-            "每餐先吃蔬菜", "攝取足夠蛋白", "晚餐減少精製澱粉", "喝足水分",
-            "原型食物備餐", "細嚼慢嚥七分飽", "午茶改選無糖飲", "超慢跑或快走"
+            "每餐先吃蔬菜", "攝取足夠蛋白", "晚餐少精製澱粉", "喝足水分",
+            "原型食物備餐", "細嚼慢嚥七分飽", "午茶選無糖飲", "超慢跑或快走"
           ]
         },
         {
-          title: "靈命與心態",
+          title: "靈命心態",
           habits: [
-            "每天誠實省察與認罪", "言行一致・對付虛偽", "主動修復關係與饒恕", "遠離不潔環境與界線",
-            "晨間讀經與禱告", "寫下三件感恩", "累了就允許自己休息", "不自我控告比較"
+            "每天誠實省察認罪", "言行一致不虛偽", "主動修復與饒恕", "遠離不潔與界線",
+            "晨間讀經與禱告", "寫下三件感恩", "累了就允許休息", "不自我控告比較"
           ]
         },
         {
-          title: "專注與節制",
+          title: "專注節制",
           habits: [
             "睡前列明日重點", "一次只做一件事", "整理工作桌面", "番茄鐘專注時段",
             "先處理核心任務", "設定手機勿擾", "減少無效滑手機", "每週檢視進度"
           ]
         },
         {
-          title: "學習與創作",
+          title: "學習創作",
           habits: [
             "每天閱讀幾頁書", "寫下心得與行動", "外語日常練習", "打磨數位小工具",
             "隨手記下靈感", "每週完成小迭代", "練唱與發聲練習", "整理筆記與資料"
           ]
         },
         {
-          title: "婚姻與家人",
+          title: "婚姻家人",
           habits: [
             "與伴侶專心對話", "餐桌放下手機", "主動關心家人", "先傾聽再回應",
             "安排陪伴時光", "用心準備家常菜", "及時表達感謝", "營造溫暖家園"
           ]
         },
         {
-          title: "服事與人際",
+          title: "服事人際",
           habits: [
-            "為朋友與肢體代禱", "傳一句鼓勵訊息", "友善接待與分享", "保持守信與真誠",
+            "為朋友肢體代禱", "傳一句鼓勵訊息", "友善接待與分享", "保持守信與真誠",
             "參與教會或團契", "傾聽他人需要", "用恩賜服事他人", "練習饒恕與合一"
           ]
         },
         {
-          title: "財務與管家",
+          title: "財務管家",
           habits: [
             "每日簡短記帳", "先奉獻與儲蓄", "檢視月度預算", "維持預備金",
             "購物前冷靜思考", "清點冰箱與庫存", "學習穩健理財", "減少衝動消費"
@@ -989,6 +1031,7 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem("mandala_64_steward_v4")
           || localStorage.getItem("mandala_64_steward_v3")
           || localStorage.getItem("mandala_64_steward_v2");
         if (raw) {
@@ -1071,7 +1114,7 @@
       document.getElementById("btnAtomicMode").classList.toggle("active-mode", mode === "atomic");
 
       const hintMap = {
-        edit: "點選格子可直接修改文字（領域名稱會自動雙向同步）",
+        edit: "點選格子可直接修改文字，離開格子時會自動平衡換行、避免尾字孤立",
         check: "當觀察到習慣已穩定養成時，點選格子打勾 ✓ 並自動記錄達成日期",
         atomic: "點選任一小習慣格子，設定《原子習慣》四法則、養成條件與達成日期"
       };
@@ -1080,20 +1123,35 @@
       renderBoard();
     }
 
-    function attachEditableEvents(cell, onInputCb) {
+    function extractCellRawText(cellEl) {
+      const clone = cellEl.cloneNode(true);
+      clone.querySelectorAll(".atomic-dot, .done-date-tag").forEach(el => el.remove());
+      return clone.innerText;
+    }
+
+    function attachEditableEvents(cell, maxChars, onCommitCb) {
       let beforeEdit = "";
       cell.addEventListener("focus", () => {
         beforeEdit = JSON.stringify(state);
       });
-      cell.addEventListener("blur", () => {
+      cell.addEventListener("blur", (e) => {
+        const rawVal = extractCellRawText(e.target);
+        const balanced = balanceCellText(rawVal, maxChars);
+        onCommitCb(balanced);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        flashStatus("💾 已自動儲存並優化排版");
+        updateProgress();
+
         if (JSON.stringify(state) !== beforeEdit) {
           undoStack.push(beforeEdit);
           if (undoStack.length > MAX_UNDO) undoStack.shift();
           document.getElementById("btnUndo").disabled = false;
         }
+        renderBoard();
       });
       cell.addEventListener("input", (e) => {
-        onInputCb(e);
+        const rawVal = extractCellRawText(e.target);
+        onCommitCb(rawVal);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         flashStatus("💾 已自動儲存至本機");
         updateProgress();
@@ -1118,21 +1176,20 @@
 
             if (cellIdx === 4) {
               cell.classList.add("core-goal");
-              cell.textContent = state.coreGoal;
+              cell.textContent = balanceCellText(state.coreGoal, 5);
               cell.setAttribute("data-placeholder", "核心大目標");
               cell.contentEditable = currentMode === "edit";
-              attachEditableEvents(cell, (e) => {
-                state.coreGoal = e.target.innerText;
+              attachEditableEvents(cell, 5, (val) => {
+                state.coreGoal = val;
               });
             } else {
               const pIdx = outerPositions.indexOf(cellIdx);
               cell.classList.add("pillar-title");
-              cell.textContent = state.pillars[pIdx].title;
+              cell.textContent = balanceCellText(state.pillars[pIdx].title, 4);
               cell.setAttribute("data-placeholder", `領域 ${pIdx + 1}`);
               cell.setAttribute("data-center-pillar", pIdx);
               cell.contentEditable = currentMode === "edit";
-              attachEditableEvents(cell, (e) => {
-                const val = e.target.innerText;
+              attachEditableEvents(cell, 4, (val) => {
                 state.pillars[pIdx].title = val;
                 const mirror = document.querySelector(`[data-outer-pillar="${pIdx}"]`);
                 if (mirror && mirror.innerText !== val) mirror.innerText = val;
@@ -1148,12 +1205,11 @@
 
             if (cellIdx === 4) {
               cell.classList.add("pillar-title");
-              cell.textContent = state.pillars[pIdx].title;
+              cell.textContent = balanceCellText(state.pillars[pIdx].title, 4);
               cell.setAttribute("data-placeholder", `領域 ${pIdx + 1}`);
               cell.setAttribute("data-outer-pillar", pIdx);
               cell.contentEditable = currentMode === "edit";
-              attachEditableEvents(cell, (e) => {
-                const val = e.target.innerText;
+              attachEditableEvents(cell, 4, (val) => {
                 state.pillars[pIdx].title = val;
                 const mirror = document.querySelector(`[data-center-pillar="${pIdx}"]`);
                 if (mirror && mirror.innerText !== val) mirror.innerText = val;
@@ -1176,7 +1232,8 @@
                 cell.appendChild(dot);
               }
 
-              cell.appendChild(document.createTextNode(state.pillars[pIdx].habits[hIdx]));
+              const displayHabit = balanceCellText(state.pillars[pIdx].habits[hIdx], 4);
+              cell.appendChild(document.createTextNode(displayHabit));
 
               const achievedDate = typeof doneValue === "string"
                 ? doneValue
@@ -1191,13 +1248,8 @@
               cell.setAttribute("data-placeholder", "小習慣");
               cell.contentEditable = currentMode === "edit";
 
-              attachEditableEvents(cell, (e) => {
-                const clone = e.target.cloneNode(true);
-                const cloneDot = clone.querySelector(".atomic-dot");
-                if (cloneDot) cloneDot.remove();
-                const cloneDate = clone.querySelector(".done-date-tag");
-                if (cloneDate) cloneDate.remove();
-                state.pillars[pIdx].habits[hIdx] = clone.innerText;
+              attachEditableEvents(cell, 4, (val) => {
+                state.pillars[pIdx].habits[hIdx] = val;
               });
 
               cell.addEventListener("click", () => {
@@ -1303,7 +1355,6 @@
       });
     }
 
-    /* 行事曆時間軸邏輯 */
     function shiftCalendarDays(deltaDays) {
       const [y, m, d] = selectedCalDate.split("-").map(Number);
       const dt = new Date(y, m - 1, d + deltaDays);
@@ -1472,7 +1523,7 @@
       const item = state.atomicMap[selectedAtomicKey] || {};
       const doneVal = state.doneMap[selectedAtomicKey];
 
-      document.getElementById("atomicTitle").textContent = `習慣設定與養成條件：【${pillarName}】${habitName}`;
+      document.getElementById("atomicTitle").textContent = `習慣設定與養成條件：【${pillarName}】${habitName.replace(/\n/g, " ")}`;
       document.getElementById("atomicCue").value = item.cue || "";
       document.getElementById("atomicCraving").value = item.craving || "";
       document.getElementById("atomicResponse").value = item.response || "";

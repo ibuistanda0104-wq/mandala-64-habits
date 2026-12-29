@@ -32,22 +32,10 @@
       line-height: 1.5;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
+    .container { max-width: 980px; margin: 0 auto; }
 
-    header {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    header h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      margin-bottom: 4px;
-    }
+    header { text-align: center; margin-bottom: 14px; }
+    header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 4px; }
 
     .verse-banner {
       background: var(--surface);
@@ -66,7 +54,6 @@
     }
 
     .verse-content { flex: 1; min-width: 240px; }
-
     .verse-tag {
       display: inline-block;
       font-size: 0.74rem;
@@ -89,18 +76,9 @@
       white-space: nowrap;
     }
 
-    .verse-banner button:hover {
-      background: #f2efe9;
-      color: var(--ink);
-    }
+    .verse-banner button:hover { background: #f2efe9; color: var(--ink); }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .tab-btn {
       padding: 8px 16px;
       border-radius: 8px;
@@ -111,21 +89,9 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .tab-btn.active { background: var(--border-dark); color: #fff; border-color: var(--border-dark); }
 
-    .tab-btn.active {
-      background: var(--border-dark);
-      color: #fff;
-      border-color: var(--border-dark);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
     .btn {
       padding: 6px 12px;
       font-size: 0.84rem;
@@ -136,7 +102,6 @@
       cursor: pointer;
       font-weight: 500;
     }
-
     .btn:hover:not(:disabled) { background: #efede6; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn.active-mode { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -154,30 +119,11 @@
       margin-bottom: 12px;
     }
 
-    .badge {
-      background: #eceae2;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      color: var(--ink);
-    }
+    .badge { background: #eceae2; padding: 3px 10px; border-radius: 999px; font-weight: 600; color: var(--ink); }
+    .badge.done { background: var(--done-bg); color: var(--done-ink); }
+    .badge.future { background: var(--future-bg); color: var(--future-ink); }
 
-    .badge.done {
-      background: var(--done-bg);
-      color: var(--done-ink);
-    }
-
-    .badge.future {
-      background: var(--future-bg);
-      color: var(--future-ink);
-    }
-
-    .board-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
-
+    .board-wrapper { width: 100%; overflow-x: auto; padding-bottom: 6px; }
     .mandala-board {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -189,14 +135,7 @@
       aspect-ratio: 1 / 1;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
     }
-
-    .sub-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      background: #c5c2b8;
-      gap: 1px;
-    }
+    .sub-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); background: #c5c2b8; gap: 1px; }
 
     .cell {
       background: var(--surface);
@@ -216,79 +155,16 @@
       position: relative;
       transition: background 0.15s ease;
     }
-
     .cell:hover { background: #faf9f5; }
-
-    .cell:focus {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-      background: #fffdf9;
-      z-index: 2;
-    }
-
-    .cell:empty::before {
-      content: attr(data-placeholder);
-      color: #b5b1a6;
-      font-size: 0.75rem;
-      pointer-events: none;
-    }
-
-    .cell.core-goal {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.9rem;
-      line-height: 1.35;
-    }
-
-    .cell.pillar-title {
-      background: var(--pillar-bg);
-      color: #9e4b10;
-      font-weight: 700;
-      font-size: 0.84rem;
-      line-height: 1.35;
-    }
-
-    .check-mode .cell.habit-cell,
-    .atomic-mode .cell.habit-cell {
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .cell.habit-cell.is-done {
-      background: var(--done-bg);
-      color: var(--done-ink);
-      font-weight: 600;
-    }
-
-    .cell.habit-cell.is-done::after {
-      content: "✓";
-      position: absolute;
-      top: 2px;
-      right: 5px;
-      font-size: 0.72rem;
-      font-weight: bold;
-    }
-
-    .cell .done-date-tag {
-      display: block;
-      font-size: 0.65rem;
-      font-weight: 500;
-      color: #25683b;
-      margin-top: 3px;
-      line-height: 1.15;
-      opacity: 0.92;
-    }
-
-    .cell.has-atomic .atomic-dot {
-      position: absolute;
-      bottom: 3px;
-      left: 5px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
+    .cell:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: #fffdf9; z-index: 2; }
+    .cell:empty::before { content: attr(data-placeholder); color: #b5b1a6; font-size: 0.75rem; pointer-events: none; }
+    .cell.core-goal { background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.9rem; line-height: 1.35; }
+    .cell.pillar-title { background: var(--pillar-bg); color: #9e4b10; font-weight: 700; font-size: 0.84rem; line-height: 1.35; }
+    .check-mode .cell.habit-cell, .atomic-mode .cell.habit-cell { cursor: pointer; user-select: none; }
+    .cell.habit-cell.is-done { background: var(--done-bg); color: var(--done-ink); font-weight: 600; }
+    .cell.habit-cell.is-done::after { content: "✓"; position: absolute; top: 2px; right: 5px; font-size: 0.72rem; font-weight: bold; }
+    .cell .done-date-tag { display: block; font-size: 0.65rem; font-weight: 500; color: #25683b; margin-top: 3px; line-height: 1.15; opacity: 0.92; }
+    .cell.has-atomic .atomic-dot { position: absolute; bottom: 3px; left: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
     .panel, .card {
       background: var(--surface);
@@ -297,36 +173,13 @@
       padding: 16px;
       margin-top: 14px;
     }
-
     .panel { display: none; }
     .panel.show { display: block; }
+    .panel h2, .card h3 { font-size: 1.04rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
-    .panel h2, .card h3 {
-      font-size: 1.04rem;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: #444;
-    }
-
-    .field input, .field textarea {
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #444; }
+    .field input, .field textarea, .field select {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--line);
@@ -336,222 +189,99 @@
       background: #fcfbf8;
       color: var(--ink);
     }
-
-    .field input::placeholder, .field textarea::placeholder {
-      color: #9e9a8f;
-    }
-
     .field textarea { min-height: 76px; resize: vertical; }
 
-    .cal-nav {
+    /* 願望清單 100 格樣式 */
+    .wish-toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin-bottom: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
     }
-
-    .cal-nav-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cal-date-input {
+    .wish-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .wish-controls select, .wish-controls input {
       padding: 6px 10px;
       border: 1px solid var(--line);
       border-radius: 7px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       background: #fcfbf8;
       color: var(--ink);
     }
-
-    .cal-strip {
+    .wish-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
-      overflow-x: auto;
-    }
-
-    .cal-day-pill {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 6px;
-      text-align: center;
-      background: #fcfbf8;
-      cursor: pointer;
-      font-size: 0.78rem;
-      min-width: 78px;
-    }
-
-    .cal-day-pill.selected {
-      background: var(--border-dark);
-      color: #fff;
-      border-color: var(--border-dark);
-    }
-
-    .cal-day-pill.has-entry:not(.selected) {
-      border-color: var(--accent);
-      background: #fff9f2;
-    }
-
-    .cal-dot-row {
-      margin-top: 3px;
-      font-size: 0.68rem;
-      opacity: 0.85;
-    }
-
-    .cal-practice-mini {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .cal-practice-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: #fcfbf8;
-      font-size: 0.85rem;
-    }
-
-    .cal-practice-row input[type="text"] {
-      flex: 1;
-      min-width: 180px;
-      padding: 5px 8px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-size: 0.83rem;
-      background: #fff;
-    }
-
-    .practice-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .practice-item {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px 14px;
-      background: #fcfbf8;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .practice-item.checked {
-      background: var(--done-bg);
-      border-color: #b7dfc4;
-    }
-
-    .practice-header {
-      display: flex;
-      align-items: flex-start;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 10px;
-      margin-bottom: 6px;
     }
-
-    .practice-header input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      cursor: pointer;
-      accent-color: var(--done-ink);
-      flex-shrink: 0;
-    }
-
-    .practice-title {
-      font-weight: 700;
-      font-size: 0.94rem;
-      cursor: pointer;
-    }
-
-    .practice-desc {
-      font-size: 0.84rem;
-      color: #444;
-      margin-left: 28px;
-      margin-bottom: 8px;
-    }
-
-    .practice-desc p { margin-bottom: 3px; }
-
-    .practice-note-wrap { margin-left: 28px; }
-
-    .practice-note-wrap input {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      background: #ffffff;
-      font-family: inherit;
-    }
-
-    .practice-note-wrap input::placeholder { color: #a39f94; }
-
-    .mirror-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .mirror-box {
-      background: #fcfbf8;
+    .wish-item {
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 10px 12px;
-      font-size: 0.83rem;
+      background: #fcfbf8;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wish-item.done { background: var(--done-bg); border-color: #b7dfc4; }
+    .wish-top { display: flex; align-items: center; gap: 8px; }
+    .wish-num { font-size: 0.78rem; font-weight: 700; color: var(--accent); min-width: 34px; }
+    .wish-item.done .wish-num { color: var(--done-ink); }
+    .wish-top input[type="checkbox"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--done-ink); }
+    .wish-text-input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+    .wish-meta-row { display: flex; gap: 6px; align-items: center; font-size: 0.76rem; color: var(--muted); }
+    .wish-note-input {
+      flex: 1;
+      border: 1px dashed #cfcbc0;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.78rem;
+      background: #fff;
     }
 
-    .mirror-box strong {
-      display: block;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
+    /* 行事曆與操練 */
+    .cal-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+    .cal-nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .cal-date-input { padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; font-size: 0.88rem; background: #fcfbf8; color: var(--ink); }
+    .cal-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; overflow-x: auto; }
+    .cal-day-pill { border: 1px solid var(--line); border-radius: 8px; padding: 8px 6px; text-align: center; background: #fcfbf8; cursor: pointer; font-size: 0.78rem; min-width: 78px; }
+    .cal-day-pill.selected { background: var(--border-dark); color: #fff; border-color: var(--border-dark); }
+    .cal-day-pill.has-entry:not(.selected) { border-color: var(--accent); background: #fff9f2; }
+    .cal-dot-row { margin-top: 3px; font-size: 0.68rem; opacity: 0.85; }
+    .cal-practice-mini { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .cal-practice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: #fcfbf8; font-size: 0.85rem; }
+    .cal-practice-row input[type="text"] { flex: 1; min-width: 180px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.83rem; background: #fff; }
+
+    .practice-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+    .practice-item { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: #fcfbf8; }
+    .practice-item.checked { background: var(--done-bg); border-color: #b7dfc4; }
+    .practice-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .practice-header input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; cursor: pointer; accent-color: var(--done-ink); flex-shrink: 0; }
+    .practice-title { font-weight: 700; font-size: 0.94rem; cursor: pointer; }
+    .practice-desc { font-size: 0.84rem; color: #444; margin-left: 28px; margin-bottom: 8px; }
+    .practice-desc p { margin-bottom: 3px; }
+    .practice-note-wrap { margin-left: 28px; }
+    .practice-note-wrap input { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; background: #ffffff; font-family: inherit; }
+
+    .mirror-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 8px; }
+    .mirror-box { background: #fcfbf8; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 0.83rem; }
+    .mirror-box strong { display: block; color: var(--accent); margin-bottom: 4px; }
 
     .tab-section { display: none; }
     .tab-section.active { display: block; }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .history-item {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px;
-      background: #fcfbf8;
-    }
-
-    .history-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .note-box {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 10px;
-    }
+    .history-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .history-item { border: 1px solid var(--line); border-radius: 8px; padding: 12px; background: #fcfbf8; }
+    .history-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+    .note-box { font-size: 0.84rem; color: var(--muted); margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -567,6 +297,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" id="tabBoard" onclick="switchTab('board')">🧩 64 習慣與每日操練</button>
+      <button class="tab-btn" id="tabWishlist" onclick="switchTab('wishlist')">✨ 願望清單</button>
       <button class="tab-btn" id="tabCalendar" onclick="switchTab('calendar')">📅 行事曆時間軸（過去・今天・未來）</button>
       <button class="tab-btn" id="tabReview" onclick="switchTab('review')">🔭 階段回顧與展望</button>
     </div>
@@ -591,6 +322,7 @@
       <span class="badge done" id="progressBadge">已養成達成：0 / 64</span>
     </div>
 
+    <!-- 分頁一：64 習慣與每日操練 -->
     <div class="tab-section active" id="boardSection">
       <div class="board-wrapper">
         <div class="mandala-board" id="mandalaBoard"></div>
@@ -644,10 +376,36 @@
       </div>
 
       <div class="note-box">
-        💡 防遺失提醒：所有格子、養成條件、達成日期、每日操練、行事曆紀錄與回顧都會自動存於目前瀏覽器的 <code>localStorage</code>；建議定期按「⬇️ 匯出備份」下載 JSON 檔留存。
+        💡 防遺失提醒：所有格子、養成條件、達成日期、每日操練、願望清單、行事曆紀錄與回顧都會自動存於目前瀏覽器的 <code>localStorage</code>；建議定期按「⬇️ 匯出備份」下載 JSON 檔留存。
       </div>
     </div>
 
+    <!-- 分頁二：願望清單（每年 100 個，從 2027 開始） -->
+    <div class="tab-section" id="wishlistSection">
+      <div class="card">
+        <div class="wish-toolbar">
+          <div>
+            <h3 style="margin-bottom:2px;">✨ 願望清單（每年 100 個）</h3>
+            <span style="font-size:0.83rem; color:var(--muted);" id="wishStatsText">2027 年：已填寫 0 / 100・已完成 0 / 100</span>
+          </div>
+          <div class="wish-controls">
+            <label for="wishYearSelect" style="font-size:0.84rem; font-weight:600;">年份：</label>
+            <select id="wishYearSelect" onchange="onWishYearChange(event)"></select>
+            <button class="btn" onclick="addNextWishYear()">+ 新增下一年度</button>
+            <select id="wishFilterSelect" onchange="renderWishlist()">
+              <option value="all">全部 100 項</option>
+              <option value="unfilled">尚未填寫</option>
+              <option value="active">進行中（未完成）</option>
+              <option value="done">已完成 ✓</option>
+            </select>
+            <input type="text" id="wishSearchInput" placeholder="搜尋願望或備註..." oninput="renderWishlist()" />
+          </div>
+        </div>
+        <div class="wish-grid" id="wishGrid"></div>
+      </div>
+    </div>
+
+    <!-- 分頁三：行事曆時間軸 -->
     <div class="tab-section" id="calendarSection">
       <div class="card">
         <div class="cal-nav">
@@ -700,6 +458,7 @@
       </div>
     </div>
 
+    <!-- 分頁四：階段回顧與展望 -->
     <div class="tab-section" id="reviewSection">
       <div class="card">
         <h3>🪞 回顧時的四個屬靈與誠實鏡子</h3>
@@ -756,13 +515,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mandala_64_steward_v5";
+    const STORAGE_KEY = "mandala_64_steward_v6";
     const MAX_UNDO = 20;
 
-    /**
-     * 智慧均衡斷行：避免格內文字出現「上面排很多字、最後一行只有 1 個字」
-     * 若文字原本已含換行，保留使用者手動換行；否則依字數適度拆成 2~3 行均勻分布
-     */
     function balanceCellText(rawText, maxCharsPerLine = 5) {
       if (!rawText) return "";
       const cleaned = rawText.replace(/\r/g, "").trim();
@@ -770,18 +525,12 @@
       if (cleaned.includes("\n")) {
         return cleaned.split("\n").map(line => line.trim()).filter(Boolean).join("\n");
       }
-
       const chars = Array.from(cleaned);
       const len = chars.length;
       if (len <= maxCharsPerLine) return cleaned;
-
-      // 計算最適行數（最多 3 行），讓每行字數盡量平均，避免尾行只剩 1 字
-      let linesCount = Math.ceil(len / maxCharsPerLine);
-      if (linesCount > 3) linesCount = 3;
-
+      let linesCount = Math.min(3, Math.ceil(len / maxCharsPerLine));
       const baseSize = Math.floor(len / linesCount);
       let remainder = len % linesCount;
-
       const lines = [];
       let cursor = 0;
       for (let i = 0; i < linesCount; i++) {
@@ -790,8 +539,6 @@
         lines.push(chars.slice(cursor, cursor + take).join(""));
         cursor += take;
       }
-
-      // 防止最後一行只有 1 個字（當 len >= 3 時）
       if (lines.length >= 2 && Array.from(lines[lines.length - 1]).length === 1) {
         const prevChars = Array.from(lines[lines.length - 2]);
         if (prevChars.length > 2) {
@@ -800,51 +547,18 @@
           lines[lines.length - 1] = moved + lines[lines.length - 1];
         }
       }
-
       return lines.join("\n");
     }
 
     const verses = [
-      {
-        ref: "箴言 16:9",
-        text: "「人心籌算自己的道路；惟耶和華指引他的腳步。」",
-        note: "計畫交託主，每天順著恩典踏出小步，不靠血氣硬撐。"
-      },
-      {
-        ref: "哥林多前書 4:2",
-        text: "「所求於管家的，是要他有忠心。」",
-        note: "忠心照料神交託的時間、身體、家庭與恩賜，不在乎完美無瑕。"
-      },
-      {
-        ref: "詩篇 139:23-24",
-        text: "「神啊，求你鑒察我，知道我的心思，試煉我，知道我的意念，看在我裡面有什麼惡行沒有，引導我走永生的道路。」",
-        note: "每天誠實省察不是為了內疚，而是讓神的話語洗淨心靈。"
-      },
-      {
-        ref: "以弗所書 4:25-26",
-        text: "「所以你們要棄絕謊言，各人與鄰舍說實話，因為我們是互相為肢體。生氣卻不要犯罪；不可含怒到日落。」",
-        note: "練習言行一致、不戴面具，也不讓苦毒和怒氣留過夜。"
-      },
-      {
-        ref: "箴言 4:23",
-        text: "「你要保守你心，勝過保守一切，因為一生的果效是由心發出。」",
-        note: "有意識地設下界線，遠離會挑起私心與混亂的環境和資訊。"
-      },
-      {
-        ref: "歌羅西書 3:13",
-        text: "「倘若這人與那人有嫌隙，總要彼此包容，彼此饒恕；主怎樣饒恕了你們，你們也要怎樣饒恕人。」",
-        note: "主動放下身段道歉或為對方禱告饒恕，讓關係得著釋放。"
-      },
-      {
-        ref: "加拉太書 6:9",
-        text: "「我們行善，不可喪志；若不灰心，到了時候就要收成。」",
-        note: "好習慣需要時間扎根，每天忠心觀察並微調，時候到了必看見果效。"
-      },
-      {
-        ref: "腓立比書 4:6-7",
-        text: "「應當一無掛慮，只要凡事藉著禱告、祈求，帶著感謝，將你們所要的告訴神。神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念。」",
-        note: "把明天的擔憂交託給神，安然享受今日的安息。"
-      }
+      { ref: "箴言 16:9", text: "「人心籌算自己的道路；惟耶和華指引他的腳步。」", note: "計畫交託主，每天順著恩典踏出小步，不靠血氣硬撐。" },
+      { ref: "哥林多前書 4:2", text: "「所求於管家的，是要他有忠心。」", note: "忠心照料神交託的時間、身體、家庭與恩賜，不在乎完美無瑕。" },
+      { ref: "詩篇 139:23-24", text: "「神啊，求你鑒察我，知道我的心思，試煉我，知道我的意念，看在我裡面有什麼惡行沒有，引導我走永生的道路。」", note: "每天誠實省察不是為了內疚，而是讓神的話語洗淨心靈。" },
+      { ref: "以弗所書 4:25-26", text: "「所以你們要棄絕謊言，各人與鄰舍說實話，因為我們是互相為肢體。生氣卻不要犯罪；不可含怒到日落。」", note: "練習言行一致、不戴面具，也不讓苦毒和怒氣留過夜。" },
+      { ref: "箴言 4:23", text: "「你要保守你心，勝過保守一切，因為一生的果效是由心發出。」", note: "有意識地設下界線，遠離會挑起私心與混亂的環境和資訊。" },
+      { ref: "歌羅西書 3:13", text: "「倘若這人與那人有嫌隙，總要彼此包容，彼此饒恕；主怎樣饒恕了你們，你們也要怎樣饒恕人。」", note: "主動放下身段道歉或為對方禱告饒恕，讓關係得著釋放。" },
+      { ref: "加拉太書 6:9", text: "「我們行善，不可喪志；若不灰心，到了時候就要收成。」", note: "好習慣需要時間扎根，每天忠心觀察並微調，時候到了必看見果效。" },
+      { ref: "腓立比書 4:6-7", text: "「應當一無掛慮，只要凡事藉著禱告、祈求，帶著感謝，將你們所要的告訴神。神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念。」", note: "把明天的擔憂交託給神，安然享受今日的安息。" }
     ];
 
     function getTodayVerseIndex() {
@@ -854,153 +568,50 @@
     }
 
     let verseIndex = getTodayVerseIndex();
-
     function renderVerseBanner(isDailyAuto = true) {
       const v = verses[verseIndex];
       const tag = isDailyAuto ? "今日經文" : "經文提醒";
       document.getElementById("verseText").innerHTML =
         `<span class="verse-tag">${tag}</span>📖 <strong>${v.ref}</strong>：${v.text}—— ${v.note}`;
     }
-
     function nextVerse() {
       verseIndex = (verseIndex + 1) % verses.length;
       renderVerseBanner(false);
     }
 
     const dailyPracticesTemplate = [
-      {
-        id: "honest_self_exam",
-        shortTitle: "1. 誠實省察與認罪",
-        title: "1. 每天的「誠實省察與認罪」",
-        practice: "每天睡前或安靜的時候，花幾分鐘回顧當天的言行與內心動機。當發現自己有驕傲、嫉妒、發怒或自私的念頭時，不找藉口合理化，而是坦誠向神承認。",
-        focus: "這不是為了讓自己陷入內疚，而是像每天洗澡一樣，不讓污垢累積。",
-        placeholder: "今日省察筆記：今天哪個時刻心裡有驕傲、嫉妒、發怒或自私？向神坦誠了什麼？"
-      },
-      {
-        id: "word_action_consistency",
-        shortTitle: "2. 言行一致・對付虛偽",
-        title: "2. 練習「言語和行為的一致」（對付虛偽）",
-        practice: "在日常溝通中練習說誠實話。不為了討好人而說違心之論，不在背後說人閒話，承諾過的事情盡力做到，做不到就坦白道歉。",
-        focus: "讓外在的表現與內心的真實想法一致，不再戴著面具生活。",
-        placeholder: "今日言行檢視：今天說話或答應別人的事，有沒有表裡不一或勉強討好？"
-      },
-      {
-        id: "repair_relationships",
-        shortTitle: "3. 主動修復關係",
-        title: "3. 主動「修復破裂的關係」",
-        practice: "如果意識到自己的話語或行為傷害了家人、朋友或同事，主動放下身段去道歉、尋求原諒；反過來，如果別人得罪了你，也試著在禱告中選擇饒恕，不讓苦毒留在心裡。",
-        focus: "人際關係中的怨恨與不饒恕，往往是弄髒心靈最常見的原因。",
-        placeholder: "關係與饒恕：今天需要向誰道歉，或為誰在神面前練習饒恕、放下苦毒？"
-      },
-      {
-        id: "guard_environment",
-        shortTitle: "4. 遠離不潔環境",
-        title: "4. 有意識地「遠離不潔淨的環境與習慣」",
-        practice: "檢視自己平時接觸的資訊與娛樂（例如網路內容、八卦討論、誘惑性的事物）。如果某些習慣會挑起內心的貪婪、情慾或負面情緒，就果斷設下界線、減少接觸。",
-        focus: "洗乾淨衣服之後，也要避免再次走進泥巴裡。",
-        placeholder: "界線與環境：今天要減少哪一類資訊/娛樂/習慣，或設下什麼界線？"
-      }
+      { id: "honest_self_exam", shortTitle: "1. 誠實省察與認罪", title: "1. 每天的「誠實省察與認罪」", practice: "每天睡前或安靜的時候，花幾分鐘回顧當天的言行與內心動機。當發現自己有驕傲、嫉妒、發怒或自私的念頭時，不找藉口合理化，而是坦誠向神承認。", focus: "這不是為了讓自己陷入內疚，而是像每天洗澡一樣，不讓污垢累積。", placeholder: "今日省察筆記：今天哪個時刻心裡有驕傲、嫉妒、發怒或自私？向神坦誠了什麼？" },
+      { id: "word_action_consistency", shortTitle: "2. 言行一致・對付虛偽", title: "2. 練習「言語和行為的一致」（對付虛偽）", practice: "在日常溝通中練習說誠實話。不為了討好人而說違心之論，不在背後說人閒話，承諾過的事情盡力做到，做不到就坦白道歉。", focus: "讓外在的表現與內心的真實想法一致，不再戴著面具生活。", placeholder: "今日言行檢視：今天說話或答應別人的事，有沒有表裡不一或勉強討好？" },
+      { id: "repair_relationships", shortTitle: "3. 主動修復關係", title: "3. 主動「修復破裂的關係」", practice: "如果意識到自己的話語或行為傷害了家人、朋友或同事，主動放下身段去道歉、尋求原諒；反過來，如果別人得罪了你，也試著在禱告中選擇饒恕，不讓苦毒留在心裡。", focus: "人際關係中的怨恨與不饒恕，往往是弄髒心靈最常見的原因。", placeholder: "關係與饒恕：今天需要向誰道歉，或為誰在神面前練習饒恕、放下苦毒？" },
+      { id: "guard_environment", shortTitle: "4. 遠離不潔環境", title: "4. 有意識地「遠離不潔淨的環境與習慣」", practice: "檢視自己平時接觸的資訊與娛樂（例如網路內容、八卦討論、誘惑性的事物）。如果某些習慣會挑起內心的貪婪、情慾或負面情緒，就果斷設下界線、減少接觸。", focus: "洗乾淨衣服之後，也要避免再次走進泥巴裡。", placeholder: "界線與環境：今天要減少哪一類資訊/娛樂/習慣，或設下什麼界線？" }
     ];
+
+    function createEmptyYearWishes() {
+      return Array.from({ length: 100 }, (_, i) => ({
+        no: i + 1,
+        text: "",
+        note: "",
+        done: false,
+        doneDate: ""
+      }));
+    }
 
     const defaultData = {
       coreGoal: "忠心作管家\n活出健康與使命\n2027",
       pillars: [
-        {
-          title: "作息安息",
-          habits: [
-            "固定時間起床", "睡前遠離螢幕", "保持空間清爽", "早晨喝溫開水",
-            "每週規律運動", "睡前伸展放鬆", "保留安息留白", "不熬夜硬撐"
-          ]
-        },
-        {
-          title: "身體健康",
-          habits: [
-            "每餐先吃蔬菜", "攝取足夠蛋白", "晚餐少精製澱粉", "喝足水分",
-            "原型食物備餐", "細嚼慢嚥七分飽", "午茶選無糖飲", "超慢跑或快走"
-          ]
-        },
-        {
-          title: "靈命心態",
-          habits: [
-            "每天誠實省察認罪", "言行一致不虛偽", "主動修復與饒恕", "遠離不潔與界線",
-            "晨間讀經與禱告", "寫下三件感恩", "累了就允許休息", "不自我控告比較"
-          ]
-        },
-        {
-          title: "專注節制",
-          habits: [
-            "睡前列明日重點", "一次只做一件事", "整理工作桌面", "番茄鐘專注時段",
-            "先處理核心任務", "設定手機勿擾", "減少無效滑手機", "每週檢視進度"
-          ]
-        },
-        {
-          title: "學習創作",
-          habits: [
-            "每天閱讀幾頁書", "寫下心得與行動", "外語日常練習", "打磨數位小工具",
-            "隨手記下靈感", "每週完成小迭代", "練唱與發聲練習", "整理筆記與資料"
-          ]
-        },
-        {
-          title: "婚姻家人",
-          habits: [
-            "與伴侶專心對話", "餐桌放下手機", "主動關心家人", "先傾聽再回應",
-            "安排陪伴時光", "用心準備家常菜", "及時表達感謝", "營造溫暖家園"
-          ]
-        },
-        {
-          title: "服事人際",
-          habits: [
-            "為朋友肢體代禱", "傳一句鼓勵訊息", "友善接待與分享", "保持守信與真誠",
-            "參與教會或團契", "傾聽他人需要", "用恩賜服事他人", "練習饒恕與合一"
-          ]
-        },
-        {
-          title: "財務管家",
-          habits: [
-            "每日簡短記帳", "先奉獻與儲蓄", "檢視月度預算", "維持預備金",
-            "購物前冷靜思考", "清點冰箱與庫存", "學習穩健理財", "減少衝動消費"
-          ]
-        }
+        { title: "作息安息", habits: ["固定時間起床", "睡前遠離螢幕", "保持空間清爽", "早晨喝溫開水", "每週規律運動", "睡前伸展放鬆", "保留安息留白", "不熬夜硬撐"] },
+        { title: "身體健康", habits: ["每餐先吃蔬菜", "攝取足夠蛋白", "晚餐少精製澱粉", "喝足水分", "原型食物備餐", "細嚼慢嚥七分飽", "午茶選無糖飲", "超慢跑或快走"] },
+        { title: "靈命心態", habits: ["每天誠實省察認罪", "言行一致不虛偽", "主動修復與饒恕", "遠離不潔與界線", "晨間讀經與禱告", "寫下三件感恩", "累了就允許休息", "不自我控告比較"] },
+        { title: "專注節制", habits: ["睡前列明日重點", "一次只做一件事", "整理工作桌面", "番茄鐘專注時段", "先處理核心任務", "設定手機勿擾", "減少無效滑手機", "每週檢視進度"] },
+        { title: "學習創作", habits: ["每天閱讀幾頁書", "寫下心得與行動", "外語日常練習", "打磨數位小工具", "隨手記下靈感", "每週完成小迭代", "練唱與發聲練習", "整理筆記與資料"] },
+        { title: "婚姻家人", habits: ["與伴侶專心對話", "餐桌放下手機", "主動關心家人", "先傾聽再回應", "安排陪伴時光", "用心準備家常菜", "及時表達感謝", "營造溫暖家園"] },
+        { title: "服事人際", habits: ["為朋友肢體代禱", "傳一句鼓勵訊息", "友善接待與分享", "保持守信與真誠", "參與教會或團契", "傾聽他人需要", "用恩賜服事他人", "練習饒恕與合一"] },
+        { title: "財務管家", habits: ["每日簡短記帳", "先奉獻與儲蓄", "檢視月度預算", "維持預備金", "購物前冷靜思考", "清點冰箱與庫存", "學習穩健理財", "減少衝動消費"] }
       ],
       doneMap: {},
-      atomicMap: {
-        "2-0": {
-          cue: "每晚準備就寢、關燈躺下前",
-          craving: "心裡坦然平安，不讓累積的念頭帶著睡",
-          response: "花 2 分鐘回顧今天最有起伏的時刻，誠實向神說出來",
-          reward: "在每日操練卡打勾，提醒自己不靠內疚而是靠恩典潔淨",
-          milestone: "連續觀察 21 天睡前都能誠實省察",
-          achievedDate: ""
-        },
-        "2-1": {
-          cue: "與人對話、回覆訊息或答應事情之前",
-          craving: "活出真實、不戴面具、不勉強討好也不說閒話",
-          response: "先停頓 3 秒問自己：這句話真實、有造就且不虛偽嗎？",
-          reward: "感受到內外一致的踏實感",
-          milestone: "連續 3 週在日常對話與承諾中守住誠實一致",
-          achievedDate: ""
-        },
-        "2-2": {
-          cue: "察覺話語傷人、氣氛緊繃或心裡起怨恨時",
-          craving: "關係恢復平安，心裡沒有苦毒重擔",
-          response: "先在心裡向神禱告求饒恕與謙卑，再踏出溫和溝通的一步",
-          reward: "關係鬆綁後的釋放與平安",
-          milestone: "持續 1 個月不讓怒氣與苦毒留過夜",
-          achievedDate: ""
-        },
-        "2-3": {
-          cue: "拿起手機滑社群、看影片或準備參與聚會/討論時",
-          craving: "守住心靈清潔與專注，不被混亂資訊牽著走",
-          response: "遇到會挑起私心、八卦或負面情緒的內容，立刻關掉或離開",
-          reward: "守住界線後清爽的心境",
-          milestone: "連續 21 天清楚執行資訊與環境界線",
-          achievedDate: ""
-        }
-      },
-      dailyPractice: {
-        checked: {},
-        notes: {}
-      },
+      atomicMap: {},
+      dailyPractice: { checked: {}, notes: {} },
+      wishlists: { 2027: createEmptyYearWishes() },
       calendarEntries: {},
       reviews: []
     };
@@ -1010,6 +621,13 @@
     let undoStack = [];
     let currentMode = "edit";
     let selectedAtomicKey = null;
+    let selectedWishYear = getInitialWishYear();
+
+    function getInitialWishYear() {
+      const years = Object.keys(state ? state.wishlists || {} : {}).map(Number).filter(Boolean).sort((a, b) => a - b);
+      if (years.length > 0) return years[0];
+      return 2027;
+    }
 
     function toIsoDate(d) {
       const y = d.getFullYear();
@@ -1020,10 +638,7 @@
 
     function formatTodayDate() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}/${m}/${d}`;
+      return `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")}`;
     }
 
     let selectedCalDate = toIsoDate(new Date());
@@ -1031,11 +646,24 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem("mandala_64_steward_v5")
           || localStorage.getItem("mandala_64_steward_v4")
           || localStorage.getItem("mandala_64_steward_v3")
           || localStorage.getItem("mandala_64_steward_v2");
         if (raw) {
           const parsed = JSON.parse(raw);
+          const wishlists = parsed.wishlists && Object.keys(parsed.wishlists).length > 0
+            ? parsed.wishlists
+            : { 2027: createEmptyYearWishes() };
+          Object.keys(wishlists).forEach((yr) => {
+            if (!Array.isArray(wishlists[yr]) || wishlists[yr].length !== 100) {
+              const base = createEmptyYearWishes();
+              (wishlists[yr] || []).forEach((item, idx) => {
+                if (idx < 100) base[idx] = { ...base[idx], ...item, no: idx + 1 };
+              });
+              wishlists[yr] = base;
+            }
+          });
           return {
             ...JSON.parse(JSON.stringify(defaultData)),
             ...parsed,
@@ -1045,6 +673,7 @@
               checked: (parsed.dailyPractice && parsed.dailyPractice.checked) || {},
               notes: (parsed.dailyPractice && parsed.dailyPractice.notes) || {}
             },
+            wishlists,
             calendarEntries: parsed.calendarEntries || {},
             reviews: parsed.reviews || []
           };
@@ -1057,9 +686,7 @@
 
     function pushUndoSnapshot() {
       undoStack.push(JSON.stringify(state));
-      if (undoStack.length > MAX_UNDO) {
-        undoStack.shift();
-      }
+      if (undoStack.length > MAX_UNDO) undoStack.shift();
       document.getElementById("btnUndo").disabled = undoStack.length === 0;
     }
 
@@ -1070,12 +697,9 @@
       document.getElementById("btnUndo").disabled = undoStack.length === 0;
       renderBoard();
       renderDailyPractice();
+      renderWishlist();
       renderCalendarView();
       renderReviews();
-      if (selectedAtomicKey) {
-        const [pIdx, hIdx] = selectedAtomicKey.split("-").map(Number);
-        openAtomicPanel(pIdx, hIdx);
-      }
       flashStatus("↩️ 已復原上一個內容");
     }
 
@@ -1090,19 +714,14 @@
       updateProgress();
     }
 
-    function flashStatus(msg) {
-      document.getElementById("saveStatus").textContent = msg;
-    }
+    function flashStatus(msg) { document.getElementById("saveStatus").textContent = msg; }
 
     function switchTab(tab) {
-      document.getElementById("tabBoard").classList.toggle("active", tab === "board");
-      document.getElementById("tabCalendar").classList.toggle("active", tab === "calendar");
-      document.getElementById("tabReview").classList.toggle("active", tab === "review");
-
-      document.getElementById("boardSection").classList.toggle("active", tab === "board");
-      document.getElementById("calendarSection").classList.toggle("active", tab === "calendar");
-      document.getElementById("reviewSection").classList.toggle("active", tab === "review");
-
+      ["board", "wishlist", "calendar", "review"].forEach((t) => {
+        document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+        document.getElementById(t + "Section").classList.toggle("active", t === tab);
+      });
+      if (tab === "wishlist") renderWishlist();
       if (tab === "calendar") renderCalendarView();
       if (tab === "review") renderReviews();
     }
@@ -1112,7 +731,6 @@
       document.getElementById("btnEditMode").classList.toggle("active-mode", mode === "edit");
       document.getElementById("btnCheckMode").classList.toggle("active-mode", mode === "check");
       document.getElementById("btnAtomicMode").classList.toggle("active-mode", mode === "atomic");
-
       const hintMap = {
         edit: "點選格子可直接修改文字，離開格子時會自動平衡換行、避免尾字孤立",
         check: "當觀察到習慣已穩定養成時，點選格子打勾 ✓ 並自動記錄達成日期",
@@ -1131,17 +749,13 @@
 
     function attachEditableEvents(cell, maxChars, onCommitCb) {
       let beforeEdit = "";
-      cell.addEventListener("focus", () => {
-        beforeEdit = JSON.stringify(state);
-      });
+      cell.addEventListener("focus", () => { beforeEdit = JSON.stringify(state); });
       cell.addEventListener("blur", (e) => {
-        const rawVal = extractCellRawText(e.target);
-        const balanced = balanceCellText(rawVal, maxChars);
+        const balanced = balanceCellText(extractCellRawText(e.target), maxChars);
         onCommitCb(balanced);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         flashStatus("💾 已自動儲存並優化排版");
         updateProgress();
-
         if (JSON.stringify(state) !== beforeEdit) {
           undoStack.push(beforeEdit);
           if (undoStack.length > MAX_UNDO) undoStack.shift();
@@ -1150,8 +764,7 @@
         renderBoard();
       });
       cell.addEventListener("input", (e) => {
-        const rawVal = extractCellRawText(e.target);
-        onCommitCb(rawVal);
+        onCommitCb(extractCellRawText(e.target));
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         flashStatus("💾 已自動儲存至本機");
         updateProgress();
@@ -1161,27 +774,21 @@
     function renderBoard() {
       const board = document.getElementById("mandalaBoard");
       board.innerHTML = "";
-      board.className = "mandala-board"
-        + (currentMode === "check" ? " check-mode" : "")
-        + (currentMode === "atomic" ? " atomic-mode" : "");
+      board.className = "mandala-board" + (currentMode === "check" ? " check-mode" : "") + (currentMode === "atomic" ? " atomic-mode" : "");
 
       for (let blockIdx = 0; blockIdx < 9; blockIdx++) {
         const subGrid = document.createElement("div");
         subGrid.className = "sub-grid";
-
         if (blockIdx === 4) {
           for (let cellIdx = 0; cellIdx < 9; cellIdx++) {
             const cell = document.createElement("div");
             cell.className = "cell";
-
             if (cellIdx === 4) {
               cell.classList.add("core-goal");
               cell.textContent = balanceCellText(state.coreGoal, 5);
               cell.setAttribute("data-placeholder", "核心大目標");
               cell.contentEditable = currentMode === "edit";
-              attachEditableEvents(cell, 5, (val) => {
-                state.coreGoal = val;
-              });
+              attachEditableEvents(cell, 5, (val) => { state.coreGoal = val; });
             } else {
               const pIdx = outerPositions.indexOf(cellIdx);
               cell.classList.add("pillar-title");
@@ -1202,7 +809,6 @@
           for (let cellIdx = 0; cellIdx < 9; cellIdx++) {
             const cell = document.createElement("div");
             cell.className = "cell";
-
             if (cellIdx === 4) {
               cell.classList.add("pillar-title");
               cell.textContent = balanceCellText(state.pillars[pIdx].title, 4);
@@ -1219,55 +825,35 @@
               const key = `${pIdx}-${hIdx}`;
               const doneValue = state.doneMap[key];
               const atomicInfo = state.atomicMap[key];
-
               cell.classList.add("habit-cell");
               if (doneValue) cell.classList.add("is-done");
               if (hasAtomicData(atomicInfo)) {
                 cell.classList.add("has-atomic");
                 const dot = document.createElement("span");
                 dot.className = "atomic-dot";
-                dot.title = atomicInfo.milestone
-                  ? `養成條件：${atomicInfo.milestone}`
-                  : "已設定原子習慣與養成條件";
                 cell.appendChild(dot);
               }
-
-              const displayHabit = balanceCellText(state.pillars[pIdx].habits[hIdx], 4);
-              cell.appendChild(document.createTextNode(displayHabit));
-
-              const achievedDate = typeof doneValue === "string"
-                ? doneValue
-                : (atomicInfo && atomicInfo.achievedDate);
+              cell.appendChild(document.createTextNode(balanceCellText(state.pillars[pIdx].habits[hIdx], 4)));
+              const achievedDate = typeof doneValue === "string" ? doneValue : (atomicInfo && atomicInfo.achievedDate);
               if (doneValue && achievedDate && currentMode !== "edit") {
                 const dateSpan = document.createElement("span");
                 dateSpan.className = "done-date-tag";
                 dateSpan.textContent = `${achievedDate} 達成`;
                 cell.appendChild(dateSpan);
               }
-
               cell.setAttribute("data-placeholder", "小習慣");
               cell.contentEditable = currentMode === "edit";
-
-              attachEditableEvents(cell, 4, (val) => {
-                state.pillars[pIdx].habits[hIdx] = val;
-              });
-
+              attachEditableEvents(cell, 4, (val) => { state.pillars[pIdx].habits[hIdx] = val; });
               cell.addEventListener("click", () => {
                 if (currentMode === "check") {
                   pushUndoSnapshot();
-                  const currentlyDone = Boolean(state.doneMap[key]);
-                  if (!currentlyDone) {
+                  if (!state.doneMap[key]) {
                     const today = formatTodayDate();
                     state.doneMap[key] = today;
-                    if (!state.atomicMap[key]) state.atomicMap[key] = {};
-                    if (!state.atomicMap[key].achievedDate) {
-                      state.atomicMap[key].achievedDate = today;
-                    }
+                    state.atomicMap[key] = { ...(state.atomicMap[key] || {}), achievedDate: (state.atomicMap[key] && state.atomicMap[key].achievedDate) || today };
                   } else {
                     delete state.doneMap[key];
-                    if (state.atomicMap[key]) {
-                      state.atomicMap[key].achievedDate = "";
-                    }
+                    if (state.atomicMap[key]) state.atomicMap[key].achievedDate = "";
                   }
                   saveState(false);
                   renderBoard();
@@ -1284,20 +870,143 @@
       updateProgress();
     }
 
+    /* 願望清單邏輯 */
+    function ensureWishYear(yr) {
+      if (!state.wishlists) state.wishlists = {};
+      if (!Array.isArray(state.wishlists[yr]) || state.wishlists[yr].length !== 100) {
+        state.wishlists[yr] = createEmptyYearWishes();
+      }
+    }
+
+    function addNextWishYear() {
+      const years = Object.keys(state.wishlists || {}).map(Number).filter(Boolean);
+      const nextYear = years.length > 0 ? Math.max(...years) + 1 : 2027;
+      pushUndoSnapshot();
+      ensureWishYear(nextYear);
+      selectedWishYear = nextYear;
+      saveState(false);
+      renderWishlist();
+      flashStatus(`✨ 已新增 ${nextYear} 年 100 個願望清單`);
+    }
+
+    function onWishYearChange(e) {
+      selectedWishYear = Number(e.target.value);
+      renderWishlist();
+    }
+
+    function renderWishlist() {
+      ensureWishYear(selectedWishYear);
+      const years = Object.keys(state.wishlists).map(Number).filter(Boolean).sort((a, b) => a - b);
+      const select = document.getElementById("wishYearSelect");
+      select.innerHTML = years.map(y => `<option value="${y}" ${y === selectedWishYear ? "selected" : ""}>${y} 年</option>`).join("");
+
+      const items = state.wishlists[selectedWishYear];
+      const filter = document.getElementById("wishFilterSelect").value;
+      const keyword = (document.getElementById("wishSearchInput").value || "").trim().toLowerCase();
+
+      const filledCount = items.filter(i => i.text && i.text.trim()).length;
+      const doneCount = items.filter(i => i.done).length;
+      document.getElementById("wishStatsText").textContent =
+        `${selectedWishYear} 年：已填寫 ${filledCount} / 100・已完成 ${doneCount} / 100`;
+
+      const filtered = items.filter((item) => {
+        const hasText = Boolean(item.text && item.text.trim());
+        if (filter === "unfilled" && hasText) return false;
+        if (filter === "active" && item.done) return false;
+        if (filter === "done" && !item.done) return false;
+        if (keyword) {
+          const hay = `${item.text || ""} ${item.note || ""}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("wishGrid");
+      grid.innerHTML = "";
+
+      filtered.forEach((item) => {
+        const idx = item.no - 1;
+        const card = document.createElement("div");
+        card.className = "wish-item" + (item.done ? " done" : "");
+
+        const top = document.createElement("div");
+        top.className = "wish-top";
+
+        const num = document.createElement("span");
+        num.className = "wish-num";
+        num.textContent = `#${String(item.no).padStart(2, "0")}`;
+
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = Boolean(item.done);
+        chk.addEventListener("change", () => {
+          pushUndoSnapshot();
+          state.wishlists[selectedWishYear][idx].done = chk.checked;
+          state.wishlists[selectedWishYear][idx].doneDate = chk.checked ? formatTodayDate() : "";
+          saveState(false);
+          renderWishlist();
+        });
+
+        const textInp = document.createElement("input");
+        textInp.type = "text";
+        textInp.className = "wish-text-input";
+        textInp.value = item.text || "";
+        textInp.placeholder = `輸入第 ${item.no} 個願望...`;
+        let beforeText = "";
+        textInp.addEventListener("focus", () => { beforeText = JSON.stringify(state); });
+        textInp.addEventListener("blur", () => {
+          if (JSON.stringify(state) !== beforeText) {
+            undoStack.push(beforeText);
+            if (undoStack.length > MAX_UNDO) undoStack.shift();
+            document.getElementById("btnUndo").disabled = false;
+          }
+          renderWishlist();
+        });
+        textInp.addEventListener("input", () => {
+          state.wishlists[selectedWishYear][idx].text = textInp.value;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          flashStatus("💾 已自動儲存至本機");
+        });
+
+        top.appendChild(num);
+        top.appendChild(chk);
+        top.appendChild(textInp);
+
+        const meta = document.createElement("div");
+        meta.className = "wish-meta-row";
+        const noteInp = document.createElement("input");
+        noteInp.type = "text";
+        noteInp.className = "wish-note-input";
+        noteInp.value = item.note || "";
+        noteInp.placeholder = "禱告／行動備註（選填）";
+        noteInp.addEventListener("input", () => {
+          state.wishlists[selectedWishYear][idx].note = noteInp.value;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        });
+        meta.appendChild(noteInp);
+
+        if (item.done && item.doneDate) {
+          const dateSpan = document.createElement("span");
+          dateSpan.textContent = `${item.doneDate} 完成`;
+          meta.appendChild(dateSpan);
+        }
+
+        card.appendChild(top);
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+    }
+
     function renderDailyPractice() {
       const container = document.getElementById("dailyPracticeList");
       container.innerHTML = "";
-
       dailyPracticesTemplate.forEach((item) => {
         const isChecked = Boolean(state.dailyPractice.checked[item.id]);
         const noteVal = state.dailyPractice.notes[item.id] || "";
-
         const card = document.createElement("div");
         card.className = "practice-item" + (isChecked ? " checked" : "");
-
         const header = document.createElement("div");
         header.className = "practice-header";
-
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.id = `chk_${item.id}`;
@@ -1308,46 +1017,30 @@
           saveState(false);
           renderDailyPractice();
         });
-
         const label = document.createElement("label");
         label.className = "practice-title";
         label.htmlFor = `chk_${item.id}`;
         label.textContent = item.title;
-
         header.appendChild(checkbox);
         header.appendChild(label);
 
         const desc = document.createElement("div");
         desc.className = "practice-desc";
-        desc.innerHTML = `
-          <p><strong>具體做法：</strong>${escapeHtml(item.practice)}</p>
-          <p><strong>重點：</strong>${escapeHtml(item.focus)}</p>
-        `;
+        desc.innerHTML = `<p><strong>具體做法：</strong>${escapeHtml(item.practice)}</p><p><strong>重點：</strong>${escapeHtml(item.focus)}</p>`;
 
         const noteWrap = document.createElement("div");
         noteWrap.className = "practice-note-wrap";
-
         const input = document.createElement("input");
         input.type = "text";
         input.value = noteVal;
         input.placeholder = item.placeholder;
-
-        let beforeNote = "";
-        input.addEventListener("focus", () => { beforeNote = JSON.stringify(state); });
-        input.addEventListener("blur", () => {
-          if (JSON.stringify(state) !== beforeNote) {
-            undoStack.push(beforeNote);
-            if (undoStack.length > MAX_UNDO) undoStack.shift();
-            document.getElementById("btnUndo").disabled = false;
-          }
-        });
         input.addEventListener("input", () => {
           state.dailyPractice.notes[item.id] = input.value;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           flashStatus("💾 已自動儲存至本機");
         });
-
         noteWrap.appendChild(input);
+
         card.appendChild(header);
         card.appendChild(desc);
         card.appendChild(noteWrap);
@@ -1357,23 +1050,11 @@
 
     function shiftCalendarDays(deltaDays) {
       const [y, m, d] = selectedCalDate.split("-").map(Number);
-      const dt = new Date(y, m - 1, d + deltaDays);
-      selectedCalDate = toIsoDate(dt);
+      selectedCalDate = toIsoDate(new Date(y, m - 1, d + deltaDays));
       renderCalendarView();
     }
-
-    function jumpToToday() {
-      selectedCalDate = toIsoDate(new Date());
-      renderCalendarView();
-    }
-
-    function onDatePickerChange(e) {
-      if (e.target.value) {
-        selectedCalDate = e.target.value;
-        renderCalendarView();
-      }
-    }
-
+    function jumpToToday() { selectedCalDate = toIsoDate(new Date()); renderCalendarView(); }
+    function onDatePickerChange(e) { if (e.target.value) { selectedCalDate = e.target.value; renderCalendarView(); } }
     function getTimeRelationLabel(isoDate) {
       const todayIso = toIsoDate(new Date());
       if (isoDate < todayIso) return { text: "過去紀錄", cls: "badge" };
@@ -1399,31 +1080,14 @@
         const iso = toIsoDate(cur);
         const hasEntry = Boolean(state.calendarEntries[iso]);
         const pill = document.createElement("div");
-        pill.className = "cal-day-pill"
-          + (iso === selectedCalDate ? " selected" : "")
-          + (hasEntry ? " has-entry" : "");
-        pill.innerHTML = `
-          <div>${cur.getMonth() + 1}/${cur.getDate()} (週${weekNames[cur.getDay()]})</div>
-          <div class="cal-dot-row">${hasEntry ? "● 已寫紀錄" : "・"}</div>
-        `;
-        pill.addEventListener("click", () => {
-          selectedCalDate = iso;
-          renderCalendarView();
-        });
+        pill.className = "cal-day-pill" + (iso === selectedCalDate ? " selected" : "") + (hasEntry ? " has-entry" : "");
+        pill.innerHTML = `<div>${cur.getMonth() + 1}/${cur.getDate()} (週${weekNames[cur.getDay()]})</div><div class="cal-dot-row">${hasEntry ? "● 已寫紀錄" : "・"}</div>`;
+        pill.addEventListener("click", () => { selectedCalDate = iso; renderCalendarView(); });
         strip.appendChild(pill);
       }
 
-      const weekdayStr = `週${weekNames[baseDt.getDay()]}`;
-      document.getElementById("calSelectedHeading").textContent =
-        `${selectedCalDate}（${weekdayStr}）・${rel.text}`;
-
-      const entry = state.calendarEntries[selectedCalDate] || {
-        focus: "",
-        prayer: "",
-        checked: {},
-        notes: {}
-      };
-
+      document.getElementById("calSelectedHeading").textContent = `${selectedCalDate}（週${weekNames[baseDt.getDay()]}）・${rel.text}`;
+      const entry = state.calendarEntries[selectedCalDate] || { focus: "", prayer: "", checked: {}, notes: {} };
       document.getElementById("calFocusInput").value = entry.focus || "";
       document.getElementById("calPrayerInput").value = entry.prayer || "";
 
@@ -1435,7 +1099,6 @@
         const chkId = `cal_${selectedCalDate}_${p.id}`;
         const isChk = Boolean(entry.checked && entry.checked[p.id]);
         const noteTxt = (entry.notes && entry.notes[p.id]) || "";
-
         row.innerHTML = `
           <input type="checkbox" id="${chkId}" ${isChk ? "checked" : ""} />
           <label for="${chkId}" style="font-weight:600; cursor:pointer; min-width:150px;">${p.shortTitle}</label>
@@ -1443,7 +1106,6 @@
         `;
         miniBox.appendChild(row);
       });
-
       renderCalendarIndex();
     }
 
@@ -1453,27 +1115,17 @@
       const prayer = document.getElementById("calPrayerInput").value.trim();
       const checked = {};
       const notes = {};
-
       dailyPracticesTemplate.forEach((p) => {
         const chkEl = document.getElementById(`cal_${selectedCalDate}_${p.id}`);
         const noteEl = document.querySelector(`#calPracticeMini [data-cal-note="${p.id}"]`);
         if (chkEl && chkEl.checked) checked[p.id] = true;
         if (noteEl && noteEl.value.trim()) notes[p.id] = noteEl.value.trim();
       });
-
-      const hasAnyContent = focus || prayer || Object.keys(checked).length > 0 || Object.keys(notes).length > 0;
-      if (!hasAnyContent) {
+      if (!focus && !prayer && Object.keys(checked).length === 0 && Object.keys(notes).length === 0) {
         delete state.calendarEntries[selectedCalDate];
       } else {
-        state.calendarEntries[selectedCalDate] = {
-          focus,
-          prayer,
-          checked,
-          notes,
-          updatedAt: new Date().toLocaleString("zh-TW")
-        };
+        state.calendarEntries[selectedCalDate] = { focus, prayer, checked, notes, updatedAt: new Date().toLocaleString("zh-TW") };
       }
-
       saveState(false);
       renderCalendarView();
       flashStatus(`📅 已儲存 ${selectedCalDate} 的行事曆紀錄`);
@@ -1483,19 +1135,15 @@
       const box = document.getElementById("calSavedIndex");
       const dates = Object.keys(state.calendarEntries || {}).sort().reverse();
       if (dates.length === 0) {
-        box.innerHTML = `<p style="font-size:0.86rem; color:var(--muted);">尚無已儲存的日期紀錄。你可以往前翻看過去補記，或往未來日期預寫計畫並按「儲存這一日的內容」。</p>`;
+        box.innerHTML = `<p style="font-size:0.86rem; color:var(--muted);">尚無已儲存的日期紀錄。</p>`;
         return;
       }
-
       box.innerHTML = dates.map((d) => {
         const item = state.calendarEntries[d];
         const rel = getTimeRelationLabel(d);
         return `
-          <div class="history-item" style="cursor:pointer;" onclick="selectCalendarDate('${d}')">
-            <div class="history-meta">
-              <strong>${escapeHtml(d)}（${escapeHtml(rel.text)}）</strong>
-              <span>點擊查看／編輯</span>
-            </div>
+          <div class="history-item" style="cursor:pointer;" onclick="selectedCalDate='${d}'; renderCalendarView(); window.scrollTo({top:0,behavior:'smooth'});">
+            <div class="history-meta"><strong>${escapeHtml(d)}（${escapeHtml(rel.text)}）</strong><span>點擊查看／編輯</span></div>
             ${item.focus ? `<div style="margin-bottom:4px;"><strong>📌 焦點／排程：</strong>${escapeHtml(item.focus)}</div>` : ""}
             ${item.prayer ? `<div><strong>🙏 感恩／省察／代禱：</strong>${escapeHtml(item.prayer)}</div>` : ""}
           </div>
@@ -1503,17 +1151,9 @@
       }).join("");
     }
 
-    function selectCalendarDate(isoDate) {
-      selectedCalDate = isoDate;
-      renderCalendarView();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
     function hasAtomicData(item) {
       if (!item) return false;
-      return Boolean(
-        item.cue || item.craving || item.response || item.reward || item.milestone || item.achievedDate
-      );
+      return Boolean(item.cue || item.craving || item.response || item.reward || item.milestone || item.achievedDate);
     }
 
     function openAtomicPanel(pIdx, hIdx) {
@@ -1522,30 +1162,22 @@
       const pillarName = state.pillars[pIdx].title || `領域 ${pIdx + 1}`;
       const item = state.atomicMap[selectedAtomicKey] || {};
       const doneVal = state.doneMap[selectedAtomicKey];
-
       document.getElementById("atomicTitle").textContent = `習慣設定與養成條件：【${pillarName}】${habitName.replace(/\n/g, " ")}`;
       document.getElementById("atomicCue").value = item.cue || "";
       document.getElementById("atomicCraving").value = item.craving || "";
       document.getElementById("atomicResponse").value = item.response || "";
       document.getElementById("atomicReward").value = item.reward || "";
       document.getElementById("atomicMilestone").value = item.milestone || "";
-      document.getElementById("atomicAchievedDate").value =
-        item.achievedDate || (typeof doneVal === "string" ? doneVal : "");
-
+      document.getElementById("atomicAchievedDate").value = item.achievedDate || (typeof doneVal === "string" ? doneVal : "");
       document.getElementById("atomicPanel").classList.add("show");
-      document.getElementById("atomicPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function closeAtomicPanel() {
-      selectedAtomicKey = null;
-      document.getElementById("atomicPanel").classList.remove("show");
-    }
+    function closeAtomicPanel() { selectedAtomicKey = null; document.getElementById("atomicPanel").classList.remove("show"); }
 
     function saveAtomicDetails() {
       if (!selectedAtomicKey) return;
       pushUndoSnapshot();
       const achievedDate = document.getElementById("atomicAchievedDate").value.trim();
-
       state.atomicMap[selectedAtomicKey] = {
         cue: document.getElementById("atomicCue").value.trim(),
         craving: document.getElementById("atomicCraving").value.trim(),
@@ -1554,11 +1186,7 @@
         milestone: document.getElementById("atomicMilestone").value.trim(),
         achievedDate
       };
-
-      if (achievedDate) {
-        state.doneMap[selectedAtomicKey] = achievedDate;
-      }
-
+      if (achievedDate) state.doneMap[selectedAtomicKey] = achievedDate;
       saveState(false);
       renderBoard();
       flashStatus("⚛️ 已儲存習慣設定與養成條件");
@@ -1566,11 +1194,7 @@
 
     function updateProgress() {
       let doneCount = 0;
-      for (let p = 0; p < 8; p++) {
-        for (let h = 0; h < 8; h++) {
-          if (state.doneMap[`${p}-${h}`]) doneCount++;
-        }
-      }
+      for (let p = 0; p < 8; p++) for (let h = 0; h < 8; h++) if (state.doneMap[`${p}-${h}`]) doneCount++;
       document.getElementById("progressBadge").textContent = `已養成達成：${doneCount} / 64`;
     }
 
@@ -1587,18 +1211,12 @@
     function resetToDefault() {
       if (!confirm("確定要還原成預設範例內容嗎？")) return;
       pushUndoSnapshot();
-      const keptReviews = state.reviews || [];
-      const keptAtomic = state.atomicMap || {};
-      const keptPractice = state.dailyPractice || { checked: {}, notes: {} };
-      const keptCalendar = state.calendarEntries || {};
-      state = JSON.parse(JSON.stringify(defaultData));
-      state.reviews = keptReviews;
-      state.atomicMap = { ...state.atomicMap, ...keptAtomic };
-      state.dailyPractice = keptPractice;
-      state.calendarEntries = keptCalendar;
+      const kept = { reviews: state.reviews, atomicMap: state.atomicMap, dailyPractice: state.dailyPractice, calendarEntries: state.calendarEntries, wishlists: state.wishlists };
+      state = { ...JSON.parse(JSON.stringify(defaultData)), ...kept };
       saveState(false);
       renderBoard();
       renderDailyPractice();
+      renderWishlist();
       renderCalendarView();
     }
 
@@ -1607,23 +1225,10 @@
       const past = document.getElementById("reviewPast").value.trim();
       const friction = document.getElementById("reviewFriction").value.trim();
       const future = document.getElementById("reviewFuture").value.trim();
-
-      if (!past && !friction && !future) {
-        alert("請至少填寫一項回顧或展望內容。");
-        return;
-      }
-
+      if (!past && !friction && !future) return alert("請至少填寫一項回顧或展望內容。");
       pushUndoSnapshot();
-      state.reviews.unshift({
-        id: Date.now(),
-        period,
-        createdAt: new Date().toLocaleString("zh-TW"),
-        past,
-        friction,
-        future
-      });
+      state.reviews.unshift({ id: Date.now(), period, createdAt: new Date().toLocaleString("zh-TW"), past, friction, future });
       saveState(false);
-
       document.getElementById("reviewPast").value = "";
       document.getElementById("reviewFriction").value = "";
       document.getElementById("reviewFuture").value = "";
@@ -1634,15 +1239,12 @@
     function renderReviews() {
       const list = document.getElementById("reviewHistoryList");
       if (!state.reviews || state.reviews.length === 0) {
-        list.innerHTML = `<p style="font-size:0.86rem; color:var(--muted);">目前尚無回顧紀錄，填寫上方表單並儲存後會顯示在這裡。</p>`;
+        list.innerHTML = `<p style="font-size:0.86rem; color:var(--muted);">目前尚無回顧紀錄。</p>`;
         return;
       }
       list.innerHTML = state.reviews.map(r => `
         <div class="history-item">
-          <div class="history-meta">
-            <strong>${escapeHtml(r.period)}</strong>
-            <span>${escapeHtml(r.createdAt)}</span>
-          </div>
+          <div class="history-meta"><strong>${escapeHtml(r.period)}</strong><span>${escapeHtml(r.createdAt)}</span></div>
           ${r.past ? `<div style="margin-bottom:4px;"><strong>🙏 回顧與恩典：</strong>${escapeHtml(r.past)}</div>` : ""}
           ${r.friction ? `<div style="margin-bottom:4px;"><strong>🌱 卡關與調整：</strong>${escapeHtml(r.friction)}</div>` : ""}
           ${r.future ? `<div><strong>🔭 展望與行動：</strong>${escapeHtml(r.future)}</div>` : ""}
@@ -1651,11 +1253,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function exportJSON() {
@@ -1682,16 +1280,16 @@
               ...imported,
               doneMap: imported.doneMap || {},
               atomicMap: imported.atomicMap || {},
-              dailyPractice: {
-                checked: (imported.dailyPractice && imported.dailyPractice.checked) || {},
-                notes: (imported.dailyPractice && imported.dailyPractice.notes) || {}
-              },
+              dailyPractice: { checked: (imported.dailyPractice && imported.dailyPractice.checked) || {}, notes: (imported.dailyPractice && imported.dailyPractice.notes) || {} },
+              wishlists: imported.wishlists && Object.keys(imported.wishlists).length > 0 ? imported.wishlists : { 2027: createEmptyYearWishes() },
               calendarEntries: imported.calendarEntries || {},
               reviews: imported.reviews || []
             };
+            selectedWishYear = getInitialWishYear();
             saveState(false);
             renderBoard();
             renderDailyPractice();
+            renderWishlist();
             renderCalendarView();
             renderReviews();
             alert("備份匯入成功！");
@@ -1709,6 +1307,7 @@
     renderVerseBanner(true);
     renderBoard();
     renderDailyPractice();
+    renderWishlist();
     renderCalendarView();
     renderReviews();
   </script>

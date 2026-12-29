@@ -98,21 +98,55 @@
 
     .verse-banner button:hover, .weekly-verse-card button:hover { background: #f2efe9; color: var(--ink); }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    /* 主分頁：手機 2 欄整齊對齊，桌機一排 */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 760px) {
+      .tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
     .tab-btn {
-      padding: 8px 16px;
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .tab-btn.active { background: var(--border-dark); color: #fff; border-color: var(--border-dark); }
 
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    /* 工具列：手機 2 欄對齊，桌機彈性排列 */
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
     .btn {
+      min-height: 38px;
       padding: 6px 12px;
       font-size: 0.84rem;
       border-radius: 7px;
@@ -121,6 +155,11 @@
       color: var(--ink);
       cursor: pointer;
       font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
     }
     .btn:hover:not(:disabled) { background: #efede6; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -128,7 +167,12 @@
     .btn-danger { color: var(--danger); border-color: #e3b8be; }
     .btn-danger:hover:not(:disabled) { background: #fdf1f3; }
 
+    /* 狀態列：獨立微卡片 */
     .status-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -136,7 +180,18 @@
       gap: 10px;
       font-size: 0.84rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .status-strip > div:first-child {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 260px;
+    }
+    .status-strip #modeHint {
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .badge { background: #eceae2; padding: 3px 10px; border-radius: 999px; font-weight: 600; color: var(--ink); }
@@ -151,7 +206,7 @@
       border: 2.5px solid var(--border-dark);
       background: var(--border-dark);
       gap: 2px;
-      min-width: 750px;
+      min-width: 780px;
       aspect-ratio: 1 / 1;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
     }
@@ -164,13 +219,13 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 7px 6px;
-      font-size: 0.81rem;
-      line-height: 1.38;
+      padding: 6px 5px;
+      font-size: 0.8rem;
+      line-height: 1.32;
       letter-spacing: 0.01em;
       word-break: normal;
       overflow-wrap: anywhere;
-      white-space: pre-line;
+      white-space: pre-wrap;
       cursor: text;
       position: relative;
       transition: background 0.15s ease;
@@ -178,8 +233,8 @@
     .cell:hover { background: #faf9f5; }
     .cell:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: #fffdf9; z-index: 2; }
     .cell:empty::before { content: attr(data-placeholder); color: #b5b1a6; font-size: 0.75rem; pointer-events: none; }
-    .cell.core-goal { background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.9rem; line-height: 1.35; }
-    .cell.pillar-title { background: var(--pillar-bg); color: #9e4b10; font-weight: 700; font-size: 0.84rem; line-height: 1.35; }
+    .cell.core-goal { background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.88rem; line-height: 1.32; }
+    .cell.pillar-title { background: var(--pillar-bg); color: #9e4b10; font-weight: 700; font-size: 0.83rem; line-height: 1.32; }
     .check-mode .cell.habit-cell, .atomic-mode .cell.habit-cell { cursor: pointer; user-select: none; }
     .cell.habit-cell.is-done { background: var(--done-bg); color: var(--done-ink); font-weight: 600; }
     .cell.habit-cell.is-done::after { content: "✓"; position: absolute; top: 2px; right: 5px; font-size: 0.72rem; font-weight: bold; }
@@ -304,8 +359,19 @@
     .cal-day-pill.has-entry:not(.selected) { border-color: var(--accent); background: #fff9f2; }
     .cal-dot-row { margin-top: 3px; font-size: 0.68rem; opacity: 0.85; }
     .cal-practice-mini { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-    .cal-practice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: #fcfbf8; font-size: 0.85rem; }
-    .cal-practice-row input[type="text"] { flex: 1; min-width: 180px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.83rem; background: #fff; }
+    .cal-practice-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: #fcfbf8; font-size: 0.85rem; }
+    .cal-practice-row textarea {
+      flex: 1;
+      min-width: 220px;
+      min-height: 54px;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      background: #fff;
+      resize: vertical;
+    }
 
     .practice-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
     .practice-item { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: #fcfbf8; }
@@ -316,7 +382,18 @@
     .practice-desc { font-size: 0.84rem; color: #444; margin-left: 28px; margin-bottom: 8px; }
     .practice-desc p { margin-bottom: 3px; }
     .practice-note-wrap { margin-left: 28px; }
-    .practice-note-wrap input { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; background: #ffffff; font-family: inherit; }
+    .practice-note-wrap textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: #ffffff;
+      font-family: inherit;
+      resize: vertical;
+      line-height: 1.5;
+    }
 
     .mirror-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 8px; }
     .mirror-box { background: #fcfbf8; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 0.83rem; }
@@ -344,7 +421,7 @@
     <div class="tabs">
       <button class="tab-btn active" id="tabBoard" onclick="switchTab('board')">🧩 64 習慣與每日操練</button>
       <button class="tab-btn" id="tabWishlist" onclick="switchTab('wishlist')">✨ 願望清單</button>
-      <button class="tab-btn" id="tabCalendar" onclick="switchTab('calendar')">📅 行事曆時間軸（過去・今天・未來）</button>
+      <button class="tab-btn" id="tabCalendar" onclick="switchTab('calendar')">📅 行事曆時間軸</button>
       <button class="tab-btn" id="tabReview" onclick="switchTab('review')">🔭 階段回顧與展望</button>
     </div>
 
@@ -363,7 +440,7 @@
     <div class="status-strip">
       <div>
         <span class="badge" id="saveStatus">💾 已自動儲存至本機</span>
-        <span style="margin-left:8px;" id="modeHint">點選格子可直接修改文字</span>
+        <span id="modeHint">點選格子可直接修改文字，按 Enter 可自由分行</span>
       </div>
       <span class="badge done" id="progressBadge">已養成達成：0 / 64</span>
     </div>
@@ -416,7 +493,7 @@
       <div class="card">
         <h3>
           <span>🧼 每日潔淨與誠實操練</span>
-          <span style="font-size:0.82rem; color:var(--muted); font-weight:500;">每天睡前或安靜時省察，勾選與筆記皆自動儲存</span>
+          <span style="font-size:0.82rem; color:var(--muted); font-weight:500;">筆記支援 Enter 自由分行，勾選與內容皆自動儲存</span>
         </h3>
         <div class="practice-list" id="dailyPracticeList"></div>
       </div>
@@ -428,7 +505,6 @@
 
     <!-- 分頁二：願望清單（每年 100 個，從 2027 開始） -->
     <div class="tab-section" id="wishlistSection">
-      <!-- 每週鼓勵聖經金句卡片 -->
       <div class="weekly-verse-card">
         <div class="verse-content" id="weeklyVerseText"></div>
         <button type="button" onclick="nextWeeklyVerse()">換一句本週鼓勵金句</button>
@@ -460,7 +536,7 @@
       </div>
     </div>
 
-    <!-- 分頁三：行事曆時間軸 -->
+    <!-- 分頁三：行事曆時間軸（過去・今天・未來） -->
     <div class="tab-section" id="calendarSection">
       <div class="card">
         <div class="cal-nav">
@@ -497,7 +573,7 @@
 
         <div style="margin-top:12px;">
           <label style="display:block; font-size:0.82rem; font-weight:600; color:#444; margin-bottom:4px;">
-            🧼 該日 4 項潔淨與誠實操練
+            🧼 該日 4 項潔淨與誠實操練（可自由分行）
           </label>
           <div class="cal-practice-mini" id="calPracticeMini"></div>
         </div>
@@ -570,10 +646,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mandala_64_steward_v7";
+    const STORAGE_KEY = "mandala_64_steward_v9";
     const MAX_UNDO = 20;
 
-    // 願望清單 9 大分類
     const WISH_CATEGORIES = [
       "健康",
       "興趣",
@@ -586,36 +661,16 @@
       "其他"
     ];
 
-    function balanceCellText(rawText, maxCharsPerLine = 5) {
+    function normalizeLineBreaks(rawText) {
       if (!rawText) return "";
-      const cleaned = rawText.replace(/\r/g, "").trim();
-      if (!cleaned) return "";
-      if (cleaned.includes("\n")) {
-        return cleaned.split("\n").map(line => line.trim()).filter(Boolean).join("\n");
-      }
-      const chars = Array.from(cleaned);
-      const len = chars.length;
-      if (len <= maxCharsPerLine) return cleaned;
-      let linesCount = Math.min(3, Math.ceil(len / maxCharsPerLine));
-      const baseSize = Math.floor(len / linesCount);
-      let remainder = len % linesCount;
-      const lines = [];
-      let cursor = 0;
-      for (let i = 0; i < linesCount; i++) {
-        const take = baseSize + (remainder > 0 ? 1 : 0);
-        if (remainder > 0) remainder--;
-        lines.push(chars.slice(cursor, cursor + take).join(""));
-        cursor += take;
-      }
-      if (lines.length >= 2 && Array.from(lines[lines.length - 1]).length === 1) {
-        const prevChars = Array.from(lines[lines.length - 2]);
-        if (prevChars.length > 2) {
-          const moved = prevChars.pop();
-          lines[lines.length - 2] = prevChars.join("");
-          lines[lines.length - 1] = moved + lines[lines.length - 1];
-        }
-      }
-      return lines.join("\n");
+      return String(rawText)
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .split("\n")
+        .map(line => line.trim())
+        .join("\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
     }
 
     const verses = [
@@ -629,7 +684,6 @@
       { ref: "腓立比書 4:6-7", text: "「應當一無掛慮，只要凡事藉著禱告、祈求，帶著感謝，將你們所要的告訴神。神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念。」", note: "把明天的擔憂交託給神，安然享受今日的安息。" }
     ];
 
-    // 每週鼓勵金句（依週數自動輪換）
     const weeklyVerses = [
       { ref: "詩篇 37:4", text: "「又要以耶和華為樂，他就將你心裡所求的賜給你。」" },
       { ref: "耶利米書 29:11", text: "「耶和華說：我知道我向你們所懷的意念是賜平安的意念，不是降災禍的意念，要叫你們末後有指望。」" },
@@ -681,10 +735,10 @@
     }
 
     const dailyPracticesTemplate = [
-      { id: "honest_self_exam", shortTitle: "1. 誠實省察與認罪", title: "1. 每天的「誠實省察與認罪」", practice: "每天睡前或安靜的時候，花幾分鐘回顧當天的言行與內心動機。當發現自己有驕傲、嫉妒、發怒或自私的念頭時，不找藉口合理化，而是坦誠向神承認。", focus: "這不是為了讓自己陷入內疚，而是像每天洗澡一樣，不讓污垢累積。", placeholder: "今日省察筆記：今天哪個時刻心裡有驕傲、嫉妒、發怒或自私？向神坦誠了什麼？" },
-      { id: "word_action_consistency", shortTitle: "2. 言行一致・對付虛偽", title: "2. 練習「言語和行為的一致」（對付虛偽）", practice: "在日常溝通中練習說誠實話。不為了討好人而說違心之論，不在背後說人閒話，承諾過的事情盡力做到，做不到就坦白道歉。", focus: "讓外在的表現與內心的真實想法一致，不再戴著面具生活。", placeholder: "今日言行檢視：今天說話或答應別人的事，有沒有表裡不一或勉強討好？" },
-      { id: "repair_relationships", shortTitle: "3. 主動修復關係", title: "3. 主動「修復破裂的關係」", practice: "如果意識到自己的話語或行為傷害了家人、朋友或同事，主動放下身段去道歉、尋求原諒；反過來，如果別人得罪了你，也試著在禱告中選擇饒恕，不讓苦毒留在心裡。", focus: "人際關係中的怨恨與不饒恕，往往是弄髒心靈最常見的原因。", placeholder: "關係與饒恕：今天需要向誰道歉，或為誰在神面前練習饒恕、放下苦毒？" },
-      { id: "guard_environment", shortTitle: "4. 遠離不潔環境", title: "4. 有意識地「遠離不潔淨的環境與習慣」", practice: "檢視自己平時接觸的資訊與娛樂（例如網路內容、八卦討論、誘惑性的事物）。如果某些習慣會挑起內心的貪婪、情慾或負面情緒，就果斷設下界線、減少接觸。", focus: "洗乾淨衣服之後，也要避免再次走進泥巴裡。", placeholder: "界線與環境：今天要減少哪一類資訊/娛樂/習慣，或設下什麼界線？" }
+      { id: "honest_self_exam", shortTitle: "1. 誠實省察與認罪", title: "1. 每天的「誠實省察與認罪」", practice: "每天睡前或安靜的時候，花幾分鐘回顧當天的言行與內心動機。當發現自己有驕傲、嫉妒、發怒或自私的念頭時，不找藉口合理化，而是坦誠向神承認。", focus: "這不是為了讓自己陷入內疚，而是像每天洗澡一樣，不讓污垢累積。", placeholder: "今日省察筆記（可按 Enter 自由分行）：今天哪個時刻心裡有驕傲、嫉妒、發怒或自私？向神坦誠了什麼？" },
+      { id: "word_action_consistency", shortTitle: "2. 言行一致・對付虛偽", title: "2. 練習「言語和行為的一致」（對付虛偽）", practice: "在日常溝通中練習說誠實話。不為了討好人而說違心之論，不在背後說人閒話，承諾過的事情盡力做到，做不到就坦白道歉。", focus: "讓外在的表現與內心的真實想法一致，不再戴著面具生活。", placeholder: "今日言行檢視（可按 Enter 自由分行）：今天說話或答應別人的事，有沒有表裡不一或勉強討好？" },
+      { id: "repair_relationships", shortTitle: "3. 主動修復關係", title: "3. 主動「修復破裂的關係」", practice: "如果意識到自己的話語或行為傷害了家人、朋友或同事，主動放下身段去道歉、尋求原諒；反過來，如果別人得罪了你，也試著在禱告中選擇饒恕，不讓苦毒留在心裡。", focus: "人際關係中的怨恨與不饒恕，往往是弄髒心靈最常見的原因。", placeholder: "關係與饒恕（可按 Enter 自由分行）：今天需要向誰道歉，或為誰在神面前練習饒恕、放下苦毒？" },
+      { id: "guard_environment", shortTitle: "4. 遠離不潔環境", title: "4. 有意識地「遠離不潔淨的環境與習慣」", practice: "檢視自己平時接觸的資訊與娛樂（例如網路內容、八卦討論、誘惑性的事物）。如果某些習慣會挑起內心的貪婪、情慾或負面情緒，就果斷設下界線、減少接觸。", focus: "洗乾淨衣服之後，也要避免再次走進泥巴裡。", placeholder: "界線與環境（可按 Enter 自由分行）：今天要減少哪一類資訊/娛樂/習慣，或設下什麼界線？" }
     ];
 
     function createEmptyYearWishes() {
@@ -760,6 +814,8 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem("mandala_64_steward_v8")
+          || localStorage.getItem("mandala_64_steward_v7")
           || localStorage.getItem("mandala_64_steward_v6")
           || localStorage.getItem("mandala_64_steward_v5")
           || localStorage.getItem("mandala_64_steward_v4")
@@ -853,7 +909,7 @@
       document.getElementById("btnCheckMode").classList.toggle("active-mode", mode === "check");
       document.getElementById("btnAtomicMode").classList.toggle("active-mode", mode === "atomic");
       const hintMap = {
-        edit: "點選格子可直接修改文字，離開格子時會自動平衡換行、避免尾字孤立",
+        edit: "點選格子可直接修改文字，按 Enter 可自由分行，不會自動改排版",
         check: "當觀察到習慣已穩定養成時，點選格子打勾 ✓ 並自動記錄達成日期",
         atomic: "點選任一小習慣格子，設定《原子習慣》四法則、養成條件與達成日期"
       };
@@ -865,17 +921,23 @@
     function extractCellRawText(cellEl) {
       const clone = cellEl.cloneNode(true);
       clone.querySelectorAll(".atomic-dot, .done-date-tag").forEach(el => el.remove());
-      return clone.innerText;
+      clone.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+      clone.querySelectorAll("div, p").forEach((block, idx) => {
+        if (idx > 0 && !block.textContent.startsWith("\n")) {
+          block.prepend("\n");
+        }
+      });
+      return (clone.textContent || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
     }
 
-    function attachEditableEvents(cell, maxChars, onCommitCb) {
+    function attachEditableEvents(cell, onCommitCb) {
       let beforeEdit = "";
       cell.addEventListener("focus", () => { beforeEdit = JSON.stringify(state); });
       cell.addEventListener("blur", (e) => {
-        const balanced = balanceCellText(extractCellRawText(e.target), maxChars);
-        onCommitCb(balanced);
+        const cleaned = normalizeLineBreaks(extractCellRawText(e.target));
+        onCommitCb(cleaned);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        flashStatus("💾 已自動儲存並優化排版");
+        flashStatus("💾 已自動儲存並保留你的分行");
         updateProgress();
         if (JSON.stringify(state) !== beforeEdit) {
           undoStack.push(beforeEdit);
@@ -906,21 +968,21 @@
             cell.className = "cell";
             if (cellIdx === 4) {
               cell.classList.add("core-goal");
-              cell.textContent = balanceCellText(state.coreGoal, 5);
+              cell.textContent = state.coreGoal || "";
               cell.setAttribute("data-placeholder", "核心大目標");
               cell.contentEditable = currentMode === "edit";
-              attachEditableEvents(cell, 5, (val) => { state.coreGoal = val; });
+              attachEditableEvents(cell, (val) => { state.coreGoal = val; });
             } else {
               const pIdx = outerPositions.indexOf(cellIdx);
               cell.classList.add("pillar-title");
-              cell.textContent = balanceCellText(state.pillars[pIdx].title, 4);
+              cell.textContent = state.pillars[pIdx].title || "";
               cell.setAttribute("data-placeholder", `領域 ${pIdx + 1}`);
               cell.setAttribute("data-center-pillar", pIdx);
               cell.contentEditable = currentMode === "edit";
-              attachEditableEvents(cell, 4, (val) => {
+              attachEditableEvents(cell, (val) => {
                 state.pillars[pIdx].title = val;
                 const mirror = document.querySelector(`[data-outer-pillar="${pIdx}"]`);
-                if (mirror && mirror.innerText !== val) mirror.innerText = val;
+                if (mirror && mirror.textContent !== val) mirror.textContent = val;
               });
             }
             subGrid.appendChild(cell);
@@ -932,14 +994,14 @@
             cell.className = "cell";
             if (cellIdx === 4) {
               cell.classList.add("pillar-title");
-              cell.textContent = balanceCellText(state.pillars[pIdx].title, 4);
+              cell.textContent = state.pillars[pIdx].title || "";
               cell.setAttribute("data-placeholder", `領域 ${pIdx + 1}`);
               cell.setAttribute("data-outer-pillar", pIdx);
               cell.contentEditable = currentMode === "edit";
-              attachEditableEvents(cell, 4, (val) => {
+              attachEditableEvents(cell, (val) => {
                 state.pillars[pIdx].title = val;
                 const mirror = document.querySelector(`[data-center-pillar="${pIdx}"]`);
-                if (mirror && mirror.innerText !== val) mirror.innerText = val;
+                if (mirror && mirror.textContent !== val) mirror.textContent = val;
               });
             } else {
               const hIdx = outerPositions.indexOf(cellIdx);
@@ -954,7 +1016,7 @@
                 dot.className = "atomic-dot";
                 cell.appendChild(dot);
               }
-              cell.appendChild(document.createTextNode(balanceCellText(state.pillars[pIdx].habits[hIdx], 4)));
+              cell.appendChild(document.createTextNode(state.pillars[pIdx].habits[hIdx] || ""));
               const achievedDate = typeof doneValue === "string" ? doneValue : (atomicInfo && atomicInfo.achievedDate);
               if (doneValue && achievedDate && currentMode !== "edit") {
                 const dateSpan = document.createElement("span");
@@ -964,7 +1026,7 @@
               }
               cell.setAttribute("data-placeholder", "小習慣");
               cell.contentEditable = currentMode === "edit";
-              attachEditableEvents(cell, 4, (val) => { state.pillars[pIdx].habits[hIdx] = val; });
+              attachEditableEvents(cell, (val) => { state.pillars[pIdx].habits[hIdx] = val; });
               cell.addEventListener("click", () => {
                 if (currentMode === "check") {
                   pushUndoSnapshot();
@@ -991,7 +1053,6 @@
       updateProgress();
     }
 
-    /* 願望清單邏輯 */
     function ensureWishYear(yr) {
       if (!state.wishlists) state.wishlists = {};
       if (!Array.isArray(state.wishlists[yr]) || state.wishlists[yr].length !== 100) {
@@ -1106,13 +1167,10 @@
         top.appendChild(chk);
         top.appendChild(textInp);
 
-        // 分類與完成日期列
         const catRow = document.createElement("div");
         catRow.className = "wish-cat-row";
-
         const catLabel = document.createElement("span");
         catLabel.textContent = "分類：";
-
         const catSelect = document.createElement("select");
         catSelect.className = "wish-cat-select";
         const currentCat = item.category && WISH_CATEGORIES.includes(item.category) ? item.category : "其他";
@@ -1125,7 +1183,6 @@
           saveState(false);
           if (catFilter !== "all") renderWishlist();
         });
-
         catRow.appendChild(catLabel);
         catRow.appendChild(catSelect);
 
@@ -1199,16 +1256,24 @@
 
         const noteWrap = document.createElement("div");
         noteWrap.className = "practice-note-wrap";
-        const input = document.createElement("input");
-        input.type = "text";
-        input.value = noteVal;
-        input.placeholder = item.placeholder;
-        input.addEventListener("input", () => {
-          state.dailyPractice.notes[item.id] = input.value;
+        const textarea = document.createElement("textarea");
+        textarea.value = noteVal;
+        textarea.placeholder = item.placeholder;
+        let beforeNote = "";
+        textarea.addEventListener("focus", () => { beforeNote = JSON.stringify(state); });
+        textarea.addEventListener("blur", () => {
+          if (JSON.stringify(state) !== beforeNote) {
+            undoStack.push(beforeNote);
+            if (undoStack.length > MAX_UNDO) undoStack.shift();
+            document.getElementById("btnUndo").disabled = false;
+          }
+        });
+        textarea.addEventListener("input", () => {
+          state.dailyPractice.notes[item.id] = textarea.value;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           flashStatus("💾 已自動儲存至本機");
         });
-        noteWrap.appendChild(input);
+        noteWrap.appendChild(textarea);
 
         card.appendChild(header);
         card.appendChild(desc);
@@ -1269,9 +1334,9 @@
         const isChk = Boolean(entry.checked && entry.checked[p.id]);
         const noteTxt = (entry.notes && entry.notes[p.id]) || "";
         row.innerHTML = `
-          <input type="checkbox" id="${chkId}" ${isChk ? "checked" : ""} />
-          <label for="${chkId}" style="font-weight:600; cursor:pointer; min-width:150px;">${p.shortTitle}</label>
-          <input type="text" data-cal-note="${p.id}" value="${escapeHtml(noteTxt)}" placeholder="${escapeHtml(p.placeholder)}" />
+          <input type="checkbox" id="${chkId}" ${isChk ? "checked" : ""} style="margin-top:4px;" />
+          <label for="${chkId}" style="font-weight:600; cursor:pointer; min-width:150px; padding-top:3px;">${p.shortTitle}</label>
+          <textarea data-cal-note="${p.id}" placeholder="${escapeHtml(p.placeholder)}">${escapeHtml(noteTxt)}</textarea>
         `;
         miniBox.appendChild(row);
       });
@@ -1313,8 +1378,8 @@
         return `
           <div class="history-item" style="cursor:pointer;" onclick="selectedCalDate='${d}'; renderCalendarView(); window.scrollTo({top:0,behavior:'smooth'});">
             <div class="history-meta"><strong>${escapeHtml(d)}（${escapeHtml(rel.text)}）</strong><span>點擊查看／編輯</span></div>
-            ${item.focus ? `<div style="margin-bottom:4px;"><strong>📌 焦點／排程：</strong>${escapeHtml(item.focus)}</div>` : ""}
-            ${item.prayer ? `<div><strong>🙏 感恩／省察／代禱：</strong>${escapeHtml(item.prayer)}</div>` : ""}
+            ${item.focus ? `<div style="margin-bottom:4px; white-space:pre-wrap;"><strong>📌 焦點／排程：</strong>${escapeHtml(item.focus)}</div>` : ""}
+            ${item.prayer ? `<div style="white-space:pre-wrap;"><strong>🙏 感恩／省察／代禱：</strong>${escapeHtml(item.prayer)}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -1331,7 +1396,7 @@
       const pillarName = state.pillars[pIdx].title || `領域 ${pIdx + 1}`;
       const item = state.atomicMap[selectedAtomicKey] || {};
       const doneVal = state.doneMap[selectedAtomicKey];
-      document.getElementById("atomicTitle").textContent = `習慣設定與養成條件：【${pillarName}】${habitName.replace(/\n/g, " ")}`;
+      document.getElementById("atomicTitle").textContent = `習慣設定與養成條件：【${pillarName.replace(/\n/g, " ")}】${habitName.replace(/\n/g, " ")}`;
       document.getElementById("atomicCue").value = item.cue || "";
       document.getElementById("atomicCraving").value = item.craving || "";
       document.getElementById("atomicResponse").value = item.response || "";
@@ -1414,9 +1479,9 @@
       list.innerHTML = state.reviews.map(r => `
         <div class="history-item">
           <div class="history-meta"><strong>${escapeHtml(r.period)}</strong><span>${escapeHtml(r.createdAt)}</span></div>
-          ${r.past ? `<div style="margin-bottom:4px;"><strong>🙏 回顧與恩典：</strong>${escapeHtml(r.past)}</div>` : ""}
-          ${r.friction ? `<div style="margin-bottom:4px;"><strong>🌱 卡關與調整：</strong>${escapeHtml(r.friction)}</div>` : ""}
-          ${r.future ? `<div><strong>🔭 展望與行動：</strong>${escapeHtml(r.future)}</div>` : ""}
+          ${r.past ? `<div style="margin-bottom:4px; white-space:pre-wrap;"><strong>🙏 回顧與恩典：</strong>${escapeHtml(r.past)}</div>` : ""}
+          ${r.friction ? `<div style="margin-bottom:4px; white-space:pre-wrap;"><strong>🌱 卡關與調整：</strong>${escapeHtml(r.friction)}</div>` : ""}
+          ${r.future ? `<div style="white-space:pre-wrap;"><strong>🔭 展望與行動：</strong>${escapeHtml(r.future)}</div>` : ""}
         </div>
       `).join("");
     }

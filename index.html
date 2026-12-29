@@ -53,6 +53,22 @@
       gap: 10px;
     }
 
+    .weekly-verse-card {
+      background: var(--accent-soft);
+      border: 1px solid #f0d4ba;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #3a352f;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
     .verse-content { flex: 1; min-width: 240px; }
     .verse-tag {
       display: inline-block;
@@ -64,9 +80,13 @@
       font-weight: 600;
       margin-right: 6px;
     }
+    .weekly-verse-card .verse-tag {
+      background: #ffffff;
+      border: 1px solid #e7c29f;
+    }
 
-    .verse-banner button {
-      background: transparent;
+    .verse-banner button, .weekly-verse-card button {
+      background: #ffffff;
       border: 1px solid var(--line);
       border-radius: 6px;
       padding: 5px 10px;
@@ -76,7 +96,7 @@
       white-space: nowrap;
     }
 
-    .verse-banner button:hover { background: #f2efe9; color: var(--ink); }
+    .verse-banner button:hover, .weekly-verse-card button:hover { background: #f2efe9; color: var(--ink); }
 
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .tab-btn {
@@ -207,13 +227,13 @@
       padding: 6px 10px;
       border: 1px solid var(--line);
       border-radius: 7px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       background: #fcfbf8;
       color: var(--ink);
     }
     .wish-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
       gap: 10px;
     }
     .wish-item {
@@ -223,13 +243,13 @@
       background: #fcfbf8;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
     .wish-item.done { background: var(--done-bg); border-color: #b7dfc4; }
-    .wish-top { display: flex; align-items: center; gap: 8px; }
-    .wish-num { font-size: 0.78rem; font-weight: 700; color: var(--accent); min-width: 34px; }
+    .wish-top { display: flex; align-items: center; gap: 7px; }
+    .wish-num { font-size: 0.78rem; font-weight: 700; color: var(--accent); min-width: 32px; }
     .wish-item.done .wish-num { color: var(--done-ink); }
-    .wish-top input[type="checkbox"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--done-ink); }
+    .wish-top input[type="checkbox"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--done-ink); flex-shrink: 0; }
     .wish-text-input {
       flex: 1;
       border: 1px solid var(--line);
@@ -237,6 +257,32 @@
       padding: 5px 8px;
       font-size: 0.86rem;
       background: #fff;
+      min-width: 0;
+    }
+    .wish-cat-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .wish-cat-select {
+      padding: 3px 6px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      background: #fff;
+      color: var(--ink);
+      max-width: 100%;
+    }
+    .wish-date-input {
+      padding: 2px 6px;
+      border: 1px solid #a9d3b6;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      background: #fff;
+      color: var(--done-ink);
     }
     .wish-meta-row { display: flex; gap: 6px; align-items: center; font-size: 0.76rem; color: var(--muted); }
     .wish-note-input {
@@ -382,6 +428,12 @@
 
     <!-- 分頁二：願望清單（每年 100 個，從 2027 開始） -->
     <div class="tab-section" id="wishlistSection">
+      <!-- 每週鼓勵聖經金句卡片 -->
+      <div class="weekly-verse-card">
+        <div class="verse-content" id="weeklyVerseText"></div>
+        <button type="button" onclick="nextWeeklyVerse()">換一句本週鼓勵金句</button>
+      </div>
+
       <div class="card">
         <div class="wish-toolbar">
           <div>
@@ -392,8 +444,11 @@
             <label for="wishYearSelect" style="font-size:0.84rem; font-weight:600;">年份：</label>
             <select id="wishYearSelect" onchange="onWishYearChange(event)"></select>
             <button class="btn" onclick="addNextWishYear()">+ 新增下一年度</button>
+            <select id="wishCategoryFilter" onchange="renderWishlist()">
+              <option value="all">所有分類</option>
+            </select>
             <select id="wishFilterSelect" onchange="renderWishlist()">
-              <option value="all">全部 100 項</option>
+              <option value="all">全部狀態</option>
               <option value="unfilled">尚未填寫</option>
               <option value="active">進行中（未完成）</option>
               <option value="done">已完成 ✓</option>
@@ -515,8 +570,21 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mandala_64_steward_v6";
+    const STORAGE_KEY = "mandala_64_steward_v7";
     const MAX_UNDO = 20;
+
+    // 願望清單 9 大分類
+    const WISH_CATEGORIES = [
+      "健康",
+      "興趣",
+      "語言",
+      "夢想",
+      "想做的事",
+      "跟老公一起完成的事(想去的地方、夢想等)",
+      "理財",
+      "人際關係",
+      "其他"
+    ];
 
     function balanceCellText(rawText, maxCharsPerLine = 5) {
       if (!rawText) return "";
@@ -561,13 +629,35 @@
       { ref: "腓立比書 4:6-7", text: "「應當一無掛慮，只要凡事藉著禱告、祈求，帶著感謝，將你們所要的告訴神。神所賜、出人意外的平安必在基督耶穌裡保守你們的心懷意念。」", note: "把明天的擔憂交託給神，安然享受今日的安息。" }
     ];
 
+    // 每週鼓勵金句（依週數自動輪換）
+    const weeklyVerses = [
+      { ref: "詩篇 37:4", text: "「又要以耶和華為樂，他就將你心裡所求的賜給你。」" },
+      { ref: "耶利米書 29:11", text: "「耶和華說：我知道我向你們所懷的意念是賜平安的意念，不是降災禍的意念，要叫你們末後有指望。」" },
+      { ref: "腓立比書 4:13", text: "「我靠著那加給我力量的，凡事都能做。」" },
+      { ref: "以賽亞書 40:31", text: "「但那等候耶和華的必從新得力。他們必如鷹展翅上騰；他們奔跑卻不困倦，行走卻不疲乏。」" },
+      { ref: "約書亞記 1:9", text: "「你當剛強壯膽！不要懼怕，也不要驚惶；因為你無論往哪裡去，耶和華你的神必與你同在。」" },
+      { ref: "詩篇 23:1", text: "「耶和華是我的牧者，我必不致缺乏。」" },
+      { ref: "箴言 3:5-6", text: "「你要專心仰賴耶和華，不可倚靠自己的聰明，在你一切所行的事上都要認定他，他必指引你的路。」" },
+      { ref: "羅馬書 8:28", text: "「我們曉得萬事都互相效力，叫愛神的人得益處，就是按他旨意被召的人。」" },
+      { ref: "哥林多後書 12:9", text: "「我的恩典夠你用的，因為我的能力是在人的軟弱上顯得完全。」" },
+      { ref: "詩篇 121:7-8", text: "「耶和華要保護你，免受一切的災害；他要保護你的性命。你出你入，耶和華要保護你，從今時直到永遠。」" }
+    ];
+
     function getTodayVerseIndex() {
       const now = new Date();
       const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
       return dayNumber % verses.length;
     }
 
+    function getCurrentWeekVerseIndex() {
+      const now = new Date();
+      const weekNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / (86400000 * 7));
+      return weekNumber % weeklyVerses.length;
+    }
+
     let verseIndex = getTodayVerseIndex();
+    let weeklyVerseIndex = getCurrentWeekVerseIndex();
+
     function renderVerseBanner(isDailyAuto = true) {
       const v = verses[verseIndex];
       const tag = isDailyAuto ? "今日經文" : "經文提醒";
@@ -577,6 +667,17 @@
     function nextVerse() {
       verseIndex = (verseIndex + 1) % verses.length;
       renderVerseBanner(false);
+    }
+
+    function renderWeeklyVerse(isAuto = true) {
+      const v = weeklyVerses[weeklyVerseIndex];
+      const tag = isAuto ? "本週金句" : "鼓勵金句";
+      document.getElementById("weeklyVerseText").innerHTML =
+        `<span class="verse-tag">${tag}</span>✨ <strong>${v.ref}</strong>：${v.text}`;
+    }
+    function nextWeeklyVerse() {
+      weeklyVerseIndex = (weeklyVerseIndex + 1) % weeklyVerses.length;
+      renderWeeklyVerse(false);
     }
 
     const dailyPracticesTemplate = [
@@ -590,6 +691,7 @@
       return Array.from({ length: 100 }, (_, i) => ({
         no: i + 1,
         text: "",
+        category: "其他",
         note: "",
         done: false,
         doneDate: ""
@@ -641,11 +743,24 @@
       return `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")}`;
     }
 
+    function normalizeDateForInput(dateStr) {
+      if (!dateStr) return "";
+      return String(dateStr).replace(/\//g, "-");
+    }
+
     let selectedCalDate = toIsoDate(new Date());
+
+    function initWishCategoryFilter() {
+      const catFilter = document.getElementById("wishCategoryFilter");
+      if (!catFilter) return;
+      catFilter.innerHTML = `<option value="all">所有分類</option>` +
+        WISH_CATEGORIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem("mandala_64_steward_v6")
           || localStorage.getItem("mandala_64_steward_v5")
           || localStorage.getItem("mandala_64_steward_v4")
           || localStorage.getItem("mandala_64_steward_v3")
@@ -656,13 +771,19 @@
             ? parsed.wishlists
             : { 2027: createEmptyYearWishes() };
           Object.keys(wishlists).forEach((yr) => {
-            if (!Array.isArray(wishlists[yr]) || wishlists[yr].length !== 100) {
-              const base = createEmptyYearWishes();
-              (wishlists[yr] || []).forEach((item, idx) => {
-                if (idx < 100) base[idx] = { ...base[idx], ...item, no: idx + 1 };
-              });
-              wishlists[yr] = base;
-            }
+            const base = createEmptyYearWishes();
+            (wishlists[yr] || []).forEach((item, idx) => {
+              if (idx < 100) {
+                base[idx] = {
+                  ...base[idx],
+                  ...item,
+                  no: idx + 1,
+                  category: item.category && WISH_CATEGORIES.includes(item.category) ? item.category : "其他",
+                  doneDate: normalizeDateForInput(item.doneDate)
+                };
+              }
+            });
+            wishlists[yr] = base;
           });
           return {
             ...JSON.parse(JSON.stringify(defaultData)),
@@ -901,6 +1022,8 @@
       select.innerHTML = years.map(y => `<option value="${y}" ${y === selectedWishYear ? "selected" : ""}>${y} 年</option>`).join("");
 
       const items = state.wishlists[selectedWishYear];
+      const catFilterEl = document.getElementById("wishCategoryFilter");
+      const catFilter = catFilterEl ? catFilterEl.value : "all";
       const filter = document.getElementById("wishFilterSelect").value;
       const keyword = (document.getElementById("wishSearchInput").value || "").trim().toLowerCase();
 
@@ -911,11 +1034,13 @@
 
       const filtered = items.filter((item) => {
         const hasText = Boolean(item.text && item.text.trim());
+        const itemCat = item.category || "其他";
+        if (catFilter !== "all" && itemCat !== catFilter) return false;
         if (filter === "unfilled" && hasText) return false;
         if (filter === "active" && item.done) return false;
         if (filter === "done" && !item.done) return false;
         if (keyword) {
-          const hay = `${item.text || ""} ${item.note || ""}`.toLowerCase();
+          const hay = `${item.text || ""} ${item.note || ""} ${itemCat}`.toLowerCase();
           if (!hay.includes(keyword)) return false;
         }
         return true;
@@ -923,6 +1048,11 @@
 
       const grid = document.getElementById("wishGrid");
       grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="font-size:0.86rem; color:var(--muted); grid-column:1/-1; padding:12px 0;">這個篩選條件下目前沒有符合的願望。</p>`;
+        return;
+      }
 
       filtered.forEach((item) => {
         const idx = item.no - 1;
@@ -942,7 +1072,12 @@
         chk.addEventListener("change", () => {
           pushUndoSnapshot();
           state.wishlists[selectedWishYear][idx].done = chk.checked;
-          state.wishlists[selectedWishYear][idx].doneDate = chk.checked ? formatTodayDate() : "";
+          if (chk.checked) {
+            state.wishlists[selectedWishYear][idx].doneDate =
+              normalizeDateForInput(state.wishlists[selectedWishYear][idx].doneDate) || toIsoDate(new Date());
+          } else {
+            state.wishlists[selectedWishYear][idx].doneDate = "";
+          }
           saveState(false);
           renderWishlist();
         });
@@ -960,7 +1095,6 @@
             if (undoStack.length > MAX_UNDO) undoStack.shift();
             document.getElementById("btnUndo").disabled = false;
           }
-          renderWishlist();
         });
         textInp.addEventListener("input", () => {
           state.wishlists[selectedWishYear][idx].text = textInp.value;
@@ -971,6 +1105,46 @@
         top.appendChild(num);
         top.appendChild(chk);
         top.appendChild(textInp);
+
+        // 分類與完成日期列
+        const catRow = document.createElement("div");
+        catRow.className = "wish-cat-row";
+
+        const catLabel = document.createElement("span");
+        catLabel.textContent = "分類：";
+
+        const catSelect = document.createElement("select");
+        catSelect.className = "wish-cat-select";
+        const currentCat = item.category && WISH_CATEGORIES.includes(item.category) ? item.category : "其他";
+        catSelect.innerHTML = WISH_CATEGORIES.map(c =>
+          `<option value="${escapeHtml(c)}" ${c === currentCat ? "selected" : ""}>${escapeHtml(c)}</option>`
+        ).join("");
+        catSelect.addEventListener("change", () => {
+          pushUndoSnapshot();
+          state.wishlists[selectedWishYear][idx].category = catSelect.value;
+          saveState(false);
+          if (catFilter !== "all") renderWishlist();
+        });
+
+        catRow.appendChild(catLabel);
+        catRow.appendChild(catSelect);
+
+        if (item.done) {
+          const dateLabel = document.createElement("span");
+          dateLabel.textContent = "完成日：";
+          dateLabel.style.marginLeft = "auto";
+          const dateInp = document.createElement("input");
+          dateInp.type = "date";
+          dateInp.className = "wish-date-input";
+          dateInp.value = normalizeDateForInput(item.doneDate) || toIsoDate(new Date());
+          dateInp.addEventListener("change", () => {
+            pushUndoSnapshot();
+            state.wishlists[selectedWishYear][idx].doneDate = dateInp.value;
+            saveState(false);
+          });
+          catRow.appendChild(dateLabel);
+          catRow.appendChild(dateInp);
+        }
 
         const meta = document.createElement("div");
         meta.className = "wish-meta-row";
@@ -985,13 +1159,8 @@
         });
         meta.appendChild(noteInp);
 
-        if (item.done && item.doneDate) {
-          const dateSpan = document.createElement("span");
-          dateSpan.textContent = `${item.doneDate} 完成`;
-          meta.appendChild(dateSpan);
-        }
-
         card.appendChild(top);
+        card.appendChild(catRow);
         card.appendChild(meta);
         grid.appendChild(card);
       });
@@ -1275,13 +1444,29 @@
           const imported = JSON.parse(e.target.result);
           if (imported && Array.isArray(imported.pillars) && imported.pillars.length === 8) {
             pushUndoSnapshot();
+            const wishlists = imported.wishlists && Object.keys(imported.wishlists).length > 0 ? imported.wishlists : { 2027: createEmptyYearWishes() };
+            Object.keys(wishlists).forEach((yr) => {
+              const base = createEmptyYearWishes();
+              (wishlists[yr] || []).forEach((item, idx) => {
+                if (idx < 100) {
+                  base[idx] = {
+                    ...base[idx],
+                    ...item,
+                    no: idx + 1,
+                    category: item.category && WISH_CATEGORIES.includes(item.category) ? item.category : "其他",
+                    doneDate: normalizeDateForInput(item.doneDate)
+                  };
+                }
+              });
+              wishlists[yr] = base;
+            });
             state = {
               ...JSON.parse(JSON.stringify(defaultData)),
               ...imported,
               doneMap: imported.doneMap || {},
               atomicMap: imported.atomicMap || {},
               dailyPractice: { checked: (imported.dailyPractice && imported.dailyPractice.checked) || {}, notes: (imported.dailyPractice && imported.dailyPractice.notes) || {} },
-              wishlists: imported.wishlists && Object.keys(imported.wishlists).length > 0 ? imported.wishlists : { 2027: createEmptyYearWishes() },
+              wishlists,
               calendarEntries: imported.calendarEntries || {},
               reviews: imported.reviews || []
             };
@@ -1304,7 +1489,9 @@
       event.target.value = "";
     }
 
+    initWishCategoryFilter();
     renderVerseBanner(true);
+    renderWeeklyVerse(true);
     renderBoard();
     renderDailyPractice();
     renderWishlist();
